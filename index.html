@@ -1,0 +1,691 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>아이온2 마석·영석 비용 계산기</title>
+<meta name="claude:search" content="아이온2 마석·영석 비용 계산기. 원하는 옵션 줄이나 목표값을 정하면 마석이 평균 몇 개, 몇 키나 드는지 확률로 계산합니다. 하급·중급·상급의 일반 마석과 심연의 마석, 영석 12종과 줄(슬롯) 수를 지원하고, 필수 옵션 1줄에 알파를 더하는 여러 조건 중 하나만 맞아도 성공으로 보는 계산도 합니다. 마석 확률표와 강화 비용 계산기와 비슷한 도구입니다.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#F2F4FA; --surface:#FFFFFF; --ink:#172041; --muted:#586184; --line:#D9DEEE; --soft:#E8ECFA;
+  --accent:#3A4FD8; --accent-ink:#FFFFFF; --gem:#141B3A; --gem-ink:#F4F1E4; --gold:#F4C95D;
+  --ok:#17794F; --warn:#B3261E; --t0:#667089; --t1:#0F7F7A; --t2:#B06F00;
+  --radius:14px; color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E1328; --surface:#161D38; --ink:#E9ECF8; --muted:#9BA4C8; --line:#2A3355; --soft:#212A4C;
+    --accent:#8196FF; --accent-ink:#0E1328; --gem:#0A0E20; --gem-ink:#F4F1E4; --gold:#F4C95D;
+    --ok:#5ED19B; --warn:#FF8A80; --t0:#9AA3C4; --t1:#4FD1C5; --t2:#F2B94B; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E1328; --surface:#161D38; --ink:#E9ECF8; --muted:#9BA4C8; --line:#2A3355; --soft:#212A4C;
+  --accent:#8196FF; --accent-ink:#0E1328; --gem:#0A0E20; --gem-ink:#F4F1E4; --gold:#F4C95D;
+  --ok:#5ED19B; --warn:#FF8A80; --t0:#9AA3C4; --t1:#4FD1C5; --t2:#F2B94B; color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:15px/1.65 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+  font-variant-numeric:tabular-nums}
+.wrap{max-width:940px;margin:0 auto;padding:22px 16px 56px}
+header h1{font-size:26px;line-height:1.25;margin:6px 0 6px;letter-spacing:-.02em}
+.lede{margin:0 0 20px;color:var(--muted);max-width:60ch}
+h2{font-size:18px;margin:0 0 4px;letter-spacing:-.01em}
+h3{font-size:15px;margin:22px 0 8px}
+.step{display:flex;align-items:center;gap:10px}
+.step .n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-size:14px;font-weight:700}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:16px}
+.muted{color:var(--muted)} .small{font-size:13px}
+p{margin:6px 0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+@media (max-width:640px){.grid3,.grid2{grid-template-columns:1fr}}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.field>label,.lab{font-size:13px;color:var(--muted);font-weight:600}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg)}
+.seg button{flex:1;border:0;background:transparent;color:var(--ink);padding:9px 6px;font:inherit;font-weight:600;cursor:pointer;min-height:42px}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+input[type=text],input[type=number],select{width:100%;min-height:42px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);padding:8px 10px;font:inherit}
+input[type=number]{font-variant-numeric:tabular-nums}
+.stepper{display:flex;align-items:center;gap:8px}
+.stepper button{width:42px;height:42px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:20px;cursor:pointer}
+.stepper input{text-align:center;width:72px}
+button{font:inherit}
+.btn{border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);border-radius:10px;padding:9px 14px;font-weight:700;cursor:pointer;min-height:42px}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn.danger{border-color:var(--line);color:var(--warn);background:transparent}
+.icon{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:8px;padding:6px 10px;cursor:pointer;min-height:34px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin:6px 0 14px;padding-bottom:4px;scrollbar-width:thin}
+.tabs button{flex:0 0 auto;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:9px 16px;font-weight:700;cursor:pointer;min-height:42px}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.type,.opt{border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0;background:var(--bg)}
+.type-head,.opt-head{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap}
+.type-head .name,.opt-head .name{flex:1 1 140px;font-weight:700}
+.type-head .sel{width:150px}
+.opt-grid{display:grid;grid-template-columns:1fr 1fr 150px;gap:10px;margin-top:10px}
+@media (max-width:640px){.opt-grid{grid-template-columns:1fr 1fr}.opt-grid label:last-child{grid-column:1/-1}}
+details summary{cursor:pointer;color:var(--accent);font-weight:600;padding:8px 0;min-height:36px}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:4px 10px;padding:6px 0}
+.ck{display:flex;align-items:center;gap:6px;font-size:14px;min-height:34px}
+.ck.na{color:var(--muted);opacity:.7}
+.type-info{font-size:13px;color:var(--muted);margin:4px 0 0}
+.tier0{color:var(--t0);font-weight:700}.tier1{color:var(--t1);font-weight:700}.tier2{color:var(--t2);font-weight:700}
+.scroll{overflow-x:auto}
+table.t{border-collapse:collapse;width:100%;min-width:520px}
+table.t th,table.t td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+table.t th{font-size:13px;color:var(--muted);font-weight:600;vertical-align:bottom}
+table.t th:first-child,table.t td:first-child,table.t .lab-c{text-align:left}
+table.t td.lab-c{white-space:normal;min-width:180px}
+table.t input.cnt{width:64px;text-align:center;min-height:38px;padding:4px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.row select{width:auto;min-width:160px}
+.gem{background:var(--gem);color:var(--gem-ink);border-radius:18px;padding:22px 20px;margin:12px 0}
+.gem-lab{margin:0;font-size:14px;opacity:.85}
+.gem-num{margin:4px 0 2px;font-size:clamp(30px,7vw,44px);line-height:1.15;font-weight:800;letter-spacing:-.02em;color:var(--gold)}
+.gem-sub{margin:0 0 14px;opacity:.9}
+.gem-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;border-top:1px solid rgba(244,241,228,.22);padding-top:14px}
+@media (max-width:560px){.gem-grid{grid-template-columns:1fr}}
+.gem-grid b{display:block;font-size:13px;opacity:.8;font-weight:600}
+.gem-grid span{display:block;font-size:16px;font-weight:700;line-height:1.45}
+.warn{color:var(--warn);font-weight:600}
+.ok{color:var(--ok);font-weight:700}
+.badge{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:var(--ok);color:var(--bg);font-size:12px;font-weight:700}
+.opt-res{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--surface);border:1px solid var(--line)}
+.opt-res strong{font-size:17px}
+.notice{border-left:4px solid var(--accent);background:var(--soft);padding:10px 12px;border-radius:8px;margin:12px 0}
+.kv{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.kv label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted);font-weight:600}
+footer{margin-top:28px;color:var(--muted);font-size:13px}
+footer a,.card a{color:var(--accent)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.pick-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:2px 14px;padding:6px 0}
+.pk{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:38px}
+.pk.na{opacity:.65}
+.tiersel{width:112px;min-height:34px;padding:4px 8px;font-size:14px}
+.tiersel[hidden]{display:none}
+
+.luck{margin-top:12px}
+.luck-title{margin:0 0 8px;font-size:20px;font-weight:800}
+.luckbar{position:relative;height:10px;border-radius:999px;background:linear-gradient(90deg,var(--ok),var(--gold),var(--warn));margin:14px 0 4px}
+.luckbar span{position:absolute;top:-7px;width:8px;height:24px;border-radius:6px;background:var(--ink);border:2px solid var(--surface);transform:translateX(-50%)}
+.luckends{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+.luckrow{margin-top:12px;display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start}
+.luckrow>div{flex:1 1 300px}
+
+option.na{color:#8A92AD}
+.pk.na{opacity:.5}
+
+.alert{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:#FFF3C4;color:#4A3B00;border:1px solid #E6C766;border-radius:12px;padding:12px 14px;margin:12px 0}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .alert{background:#3A3010;color:#FFE9A0;border-color:#7A6420}}
+:root[data-theme="dark"] .alert{background:#3A3010;color:#FFE9A0;border-color:#7A6420}
+.card.strong{border:2px solid var(--accent)}
+.kv .utag{display:none;font-size:12px;color:var(--warn);font-weight:700}
+.kv label.unset .utag{display:inline}
+.kv label.unset input{border-color:#E6C766;background:#FFF9E0;color:#2B2400}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .kv label.unset input{background:#2E2710;color:#FFE9A0;border-color:#7A6420}}
+:root[data-theme="dark"] .kv label.unset input{background:#2E2710;color:#FFE9A0;border-color:#7A6420}
+.wtag{font-size:12px;font-weight:700;color:var(--accent)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--warn);margin-left:6px;vertical-align:middle}
+
+table.t tr.cur td{background:var(--soft)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>아이온2 마석·영석 비용 계산기</h1>
+<p class="lede">원하는 옵션을 고르면, 마석이 평균 몇 개 필요하고 키나로 얼마나 드는지 확률로 계산해 드려요.</p>
+</header>
+<section class="card" id="basics" aria-label="마석 고르기"></section>
+<div class="tabs" id="tabs" role="tablist" aria-label="계산 방식"></div>
+<p class="muted small" id="tabhint">원하는 줄이 나오면 성공인 옵션은 ‘원하는 줄’, 회피·막기처럼 수치를 더해 목표를 채우는 옵션은 ‘목표값’을 고르세요.</p>
+<main id="panel"></main>
+<footer>
+<p id="datanote"></p>
+<p>확률은 한국 서비스 공식 확률 정보를 기준으로 해요. 실제 게임 업데이트에 따라 달라질 수 있어요. 비용은 평균에 대한 계산이라 실제 결과는 운에 따라 크게 다를 수 있어요.</p>
+</footer>
+</div>
+<script src="data.js"></script>
+<script>
+if(typeof GROUPS==='undefined'){document.body.innerHTML='<div style="padding:24px;font:16px sans-serif">확률 데이터 파일(data.js)을 찾지 못했어요. index.html과 data.js를 같은 폴더에 함께 올려 주세요.</div>';throw new Error('data.js not found');}
+const META=(typeof DATA_META!=='undefined')?DATA_META:{basis:'알 수 없음',updated:'',log:[]};
+const GRADES=['하급','중급','상급'], FAMILIES=['일반','심연'], KINDS=['마석','영석'], TIER_NAMES=['기본','상급','최상급'];
+const ALL_STATS=GROUPS['심연_상급'].rows.map(r=>r[0]);
+const gidOf=(grade,family)=>(family==='심연'?'심연_':'일반_')+grade;
+const stoneName=(grade,family,kind)=>(family==='심연'?grade+' 심연의 ':grade+' ')+kind;
+const STONE_NAMES=[];
+for(const f of ['심연','일반']) for(const g of GRADES) for(const k of KINDS) STONE_NAMES.push(stoneName(g,f,k));
+const findRow=(g,stat)=>g.rows.find(r=>r[0]===stat);
+
+/* 합계 목표: 줄마다 나올 수 있는 결과(수치 × 가중치, 확률) */
+function sumOutcomes(g,picks,wt){
+  const out=[],missing=[];
+  for(const st of picks){
+    if(!st||st==='(없음)') continue;
+    const row=findRow(g,st); if(!row){missing.push(st);continue;}
+    const w=wt(st);
+    for(let t=0;t<3;t++){const p=g.tiers[t]*row[4]; if(p>0) out.push({v:row[1+t]*w,p,stat:st,tier:t});}
+  }
+  return {out,missing};
+}
+/* N줄 합계의 확률분포 (줄마다 독립) */
+function sumDist(out,N){
+  const p0=Math.max(0,1-out.reduce((s,o)=>s+o.p,0));
+  let dist=new Map([[0,1]]);
+  for(let i=0;i<N;i++){
+    const nd=new Map();
+    for(const [k,pr] of dist){
+      nd.set(k,(nd.get(k)||0)+pr*p0);
+      for(const o of out){const nk=k+Math.round(o.v*1e6); nd.set(nk,(nd.get(nk)||0)+pr*o.p);}
+    }
+    dist=nd;
+  }
+  return dist;
+}
+function pGE(dist,T){const th=Math.round((T-1e-6)*1e6); let s=0; for(const [k,p] of dist) if(k>=th) s+=p; return s;}
+
+/* 줄 단위 조건: 유형별 확률 (같은 결과가 두 유형에 걸리면 앞 유형이 우선) */
+function resolveTypes(g,types){
+  const claimed=new Map(), probs=[], infos=[], overlap=[];
+  types.forEach((t,i)=>{
+    let p=0; const list=[];
+    for(const st of t.stats){
+      const row=findRow(g,st); if(!row) continue;
+      for(let tier=t.tier;tier<3;tier++){
+        const pp=g.tiers[tier]*row[4]; if(pp<=0) continue;
+        const key=st+'|'+tier;
+        if(claimed.has(key)){ if(!overlap.includes(t.name)) overlap.push(t.name); continue; }
+        claimed.set(key,i); p+=pp; list.push({stat:st,tier,value:row[1+tier],p:pp});
+      }
+    }
+    probs.push(p); infos.push(list);
+  });
+  return {probs,infos,overlap};
+}
+
+/* 선택한 스탯마다 인정 단계가 다른 그룹 (필수 옵션 / 알파 옵션) */
+function resolveGroups(g,groups){
+  const claimed=new Map(),probs=[],infos=[],overlap=[];
+  groups.forEach((grp,i)=>{
+    let p=0; const list=[];
+    for(const it of grp.items){
+      const row=findRow(g,it.stat); if(!row) continue;
+      for(let tier=it.tier;tier<3;tier++){
+        const pp=g.tiers[tier]*row[4]; if(pp<=0) continue;
+        const key=it.stat+'|'+tier;
+        if(claimed.has(key)){ if(!overlap.includes(it.stat)) overlap.push(it.stat); continue; }
+        claimed.set(key,i); p+=pp; list.push({stat:it.stat,tier,value:row[1+tier],p:pp});
+      }
+    }
+    probs.push(p); infos.push(list);
+  });
+  return {probs,infos,overlap};
+}
+/* 모든 경우(유형별 줄 수)를 세어 시나리오 확률과 '하나라도'(합집합) 확률 계산 */
+function lineScenarios(ps,N,reqs,on){
+  const k=ps.length, p0=Math.max(0,1-ps.reduce((a,b)=>a+b,0));
+  const fact=[1]; for(let i=1;i<=N;i++) fact[i]=fact[i-1]*i;
+  const per=new Array(reqs.length).fill(0); let union=0;
+  const counts=new Array(k).fill(0);
+  function rec(i,rem,den,prod){
+    if(i===k){
+      const pr=fact[N]/(den*fact[rem])*prod*Math.pow(p0,rem);
+      let any=false;
+      for(let s=0;s<reqs.length;s++){
+        let ok=true; for(let j=0;j<k;j++){ if(counts[j]<reqs[s][j]){ok=false;break;} }
+        if(ok){per[s]+=pr; if(on[s]) any=true;}
+      }
+      if(any) union+=pr;
+      return;
+    }
+    for(let c=0;c<=rem;c++){counts[i]=c; rec(i+1,rem-c,den*fact[c],prod*Math.pow(ps[i],c));}
+    counts[i]=0;
+  }
+  rec(0,N,1,1);
+  return {per,union};
+}
+/* 확률 → 평균/운에 따른 마석 개수·비용 */
+function costInfo(P,price,perAttempt,badQ,goodQ){
+  if(!(P>0)) return {ok:false};
+  goodQ=goodQ||0.1;
+  const q=x=>P>=1?perAttempt:Math.ceil(Math.log(1-x)/Math.log(1-P))*perAttempt;
+  const att=1/P, stones=att*perAttempt, med=q(0.5), bad=q(badQ), good=q(goodQ);
+  return {ok:true,P,att,stones,cost:stones*price,med,medCost:med*price,bad,badCost:bad*price,good,goodCost:good*price};
+}
+/* 운 확인: 쓴 개수 안에 성공하는 사람의 비율(F) */
+function luckInfo(P,used,perAttempt){
+  if(!(P>0)||!(used>0)) return null;
+  const a=used/perAttempt;
+  const F=P>=1?1:-Math.expm1(a*Math.log1p(-P));
+  const G=P>=1?0:Math.exp(a*Math.log1p(-P));
+  return {F,G,a,mean:1/P*perAttempt};
+}
+function luckLabel(F){
+  if(F<0.1) return '아주 운 좋은 편';
+  if(F<0.3) return '운 좋은 편';
+  if(F<0.7) return '보통';
+  if(F<0.9) return '운 나쁜 편';
+  return '아주 운 나쁜 편';
+}
+/* 표시용 */
+const fmtInt=n=>Math.round(n).toLocaleString('en-US');
+function kina(v){
+  if(!isFinite(v)) return '달성 불가';
+  if(v>=1e12){const a=Math.round(v/1e8),jo=Math.floor(a/1e4),eok=a%1e4; return fmtInt(jo)+'조'+(eok?' '+fmtInt(eok)+'억':'')+' 키나';}
+  if(v>=1e8){const m=Math.round(v/1e4),eok=Math.floor(m/1e4),man=m%1e4; return fmtInt(eok)+'억'+(man?' '+fmtInt(man)+'만':'')+' 키나';}
+  if(v>=1e6) return fmtInt(Math.round(v/1e4))+'만 키나';
+  if(v>=1e4){const w=Math.round(v/100)*100,man=Math.floor(w/1e4),rem=w%1e4; return fmtInt(man)+'만'+(rem?' '+fmtInt(rem):'')+' 키나';}
+  return fmtInt(v)+' 키나';
+}
+function pct(p){
+  if(!(p>0)) return '0%';
+  if(p>=1) return '100%';
+  const x=p*100;
+  if(x>=99.99) return '99.99% 이상';
+  if(x<0.0001) return '0.0001% 미만';
+  if(x>=10) return x.toFixed(1)+'%';
+  if(x>=1) return x.toFixed(2)+'%';
+  return Number(x.toPrecision(3)).toString()+'%';
+}
+if(typeof module!=='undefined') module.exports={luckInfo,luckLabel,resolveGroups,GROUPS,GRADES,FAMILIES,KINDS,TIER_NAMES,ALL_STATS,gidOf,stoneName,STONE_NAMES,findRow,sumOutcomes,sumDist,pGE,resolveTypes,lineScenarios,costInfo,kina,pct,fmtInt};
+
+(function(){
+'use strict';
+const $=(s,r)=>(r||document).querySelector(s);
+const $$=(s,r)=>Array.from((r||document).querySelectorAll(s));
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const KEY='aion2-mana-calc-v1';
+const MAXSLOT=12;
+const clone=o=>JSON.parse(JSON.stringify(o));
+
+const PRICES_DEFAULT={}; STONE_NAMES.forEach(n=>PRICES_DEFAULT[n]=5000); PRICES_DEFAULT['상급 마석']=330000;
+const DEFAULT={
+  grade:'상급',family:'일반',kind:'마석',slots:5,tab:'lines',
+  prices:PRICES_DEFAULT,my:{},per:1,badQ:0.9,goodQ:0.1,
+  lines:{req:{n:1,items:[{stat:'전방 피해 증폭',tier:2},{stat:'후방 피해 증폭',tier:2}]},
+    alpha:{m:1,items:[{stat:'공격력',tier:2},{stat:'무기 피해 증폭',tier:2},{stat:'치명타 피해 증폭',tier:2}]},more:true,used:''},
+  sum:{stats:['추가 회피','PVP 회피'],target:70,used:''},
+  priceSet:{},
+  dataGid:'일반_상급',ui:{open:{}}
+};
+let S=load();
+function load(){
+  const d=clone(DEFAULT);
+  try{
+    const raw=localStorage.getItem(KEY);
+    if(raw){const o=JSON.parse(raw);
+      for(const k of Object.keys(d)){ if(o[k]===undefined) continue;
+        if(k==='prices'||k==='my'||k==='ui'||k==='priceSet') d[k]=Object.assign(d[k],o[k]); else d[k]=o[k]; }}
+  }catch(e){}
+  if(d.slots!==4&&d.slots!==5) d.slots=5;
+  if(!d.lines||!d.lines.req||!d.lines.alpha||!Array.isArray(d.lines.req.items)||!Array.isArray(d.lines.alpha.items)) d.lines=clone(DEFAULT.lines);
+  if(!d.sum||!Array.isArray(d.sum.stats)){const od=d.sum&&d.sum.rows&&d.sum.rows[0];d.sum=od?{stats:[od.a,od.b].filter(x=>x&&x!=='(없음)'),target:+od.target||70,used:''}:clone(DEFAULT.sum);}
+  if(!GROUPS[d.dataGid]) d.dataGid='일반_상급';
+  if(!['lines','sum','set','data'].includes(d.tab)) d.tab='lines';
+  return d;
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+const curGid=()=>gidOf(S.grade,S.family);
+const curG=()=>GROUPS[curGid()];
+const curName=()=>stoneName(S.grade,S.family,S.kind);
+const priceOf=n=>{const p=+S.prices[n];return p>=0?p:0;};
+const GROW={'추가 명중':['정확','자유[바이젤]'],'추가 회피':['민첩','자유[바이젤]'],'치명타':['정확','죽음[트리니엘]'],'치명타 저항':['민첩'],'막기':['민첩','공간[이스라펠]'],'생명력':['체력','생명[유스티엘]']};
+const MYSTAT_INFO={'민첩':'회피·막기·치명타 저항 증가','정확':'명중·치명타 증가','체력':'생명력 증가','자유[바이젤]':'명중·회피 증가','공간[이스라펠]':'막기 증가','죽음[트리니엘]':'치명타 증가','생명[유스티엘]':'생명력 증가'};
+const MY_ORDER=['민첩','정확','체력','자유[바이젤]','공간[이스라펠]','죽음[트리니엘]','생명[유스티엘]'];
+const wt=s=>{const src=GROW[s];if(!src)return 1;return 1+src.reduce((a,k)=>a+Math.max(0,+S.my[k]||0)/1000,0);};
+const fmtW=w=>Number(w.toFixed(3)).toString();
+const tiersText=g=>g.tiers.map((p,i)=>p>0?TIER_NAMES[i]+' '+(Math.round(p*1000)/10)+'%':null).filter(Boolean).join(', ');
+const nid=(box,p)=>p+(box.nid++);
+
+/* ---------- 상단: 마석 고르기 ---------- */
+function seg(key,label,vals,cur){
+  return `<div class="field"><span class="lab">${label}</span><div class="seg" role="group" aria-label="${label}">`+
+    vals.map(v=>`<button type="button" data-act="seg" data-key="${key}" data-val="${v}" aria-pressed="${v===cur}">${v}</button>`).join('')+`</div></div>`;
+}
+function renderBasics(){
+  const g=curG();
+  $('#basics').innerHTML=`
+   <h2 class="step"><span class="n">1</span>마석 고르기</h2>
+   <div class="grid3">${seg('grade','등급',GRADES,S.grade)}${seg('family','계열',FAMILIES,S.family)}${seg('kind','종류',KINDS,S.kind)}</div>
+   <div class="field" style="max-width:380px;margin:12px 0"><span class="lab">장비 등급 (줄 수)</span>
+     <div class="seg" role="group" aria-label="장비 등급">
+       <button type="button" data-act="slotsel" data-val="4" aria-pressed="${S.slots===4}">유일 (4줄)</button>
+       <button type="button" data-act="slotsel" data-val="5" aria-pressed="${S.slots===5}">영웅 (5줄)</button></div></div>
+   <p class="muted small">${esc(curName())}은 ${tiersText(g)} 확률로 단계가 정해지고, 스탯은 ${g.rows.length}종이에요. 입력한 값은 이 브라우저에 저장돼요. 가격과 가중치는 ‘가격 설정’ 탭에서 정해요.</p>`;
+}
+const TABS=[['lines','원하는 줄'],['sum','목표값'],['set','가격 설정'],['data','확률표·검증']];
+function renderTabs(){
+  const need=!S.priceSet[curName()];
+  $('#tabs').innerHTML=TABS.map(([k,l])=>`<button type="button" role="tab" data-act="tab" data-tab="${k}" aria-selected="${S.tab===k}">${l}${k==='set'&&need?'<i class="dot" title="가격을 넣어 주세요"></i>':''}</button>`).join('');
+}
+function statOptions(sel,withNone){
+  const g=curG(); const base=withNone?['(없음)']:[];
+  const have=ALL_STATS.filter(s=>findRow(g,s)),miss=ALL_STATS.filter(s=>!findRow(g,s));
+  const opt=(s,na)=>`<option value="${esc(s)}"${na?' class="na"':''}${s===sel?' selected':''}>${esc(s)}</option>`;
+  return base.map(s=>opt(s,false)).join('')+have.map(s=>opt(s,false)).join('')+miss.map(s=>opt(s,true)).join('');
+}
+
+/* ---------- 탭: 원하는 줄 ---------- */
+const ALIAS={'전방 피해 증폭':'전피증','후방 피해 증폭':'후피증','무기 피해 증폭':'무피증','치명타 피해 증폭':'치피증','피해 증폭':'피증'};
+function groupName(items){
+  const st=items.map(i=>i.stat);
+  if(!st.length) return '(선택 없음)';
+  if(st.length===2&&st.includes('전방 피해 증폭')&&st.includes('후방 피해 증폭')) return '전후피증';
+  return st.map(x=>ALIAS[x]||x).join('/');
+}
+const tierOpts=sel=>[[2,'최상급만'],[1,'상급 이상'],[0,'모든 단계']].map(([v,l])=>`<option value="${v}"${v===sel?' selected':''}>${l}</option>`).join('');
+function pickerHtml(key){
+  const g=curG(),grp=S.lines[key];
+  const ordered=ALL_STATS.filter(s=>findRow(g,s)).concat(ALL_STATS.filter(s=>!findRow(g,s)));
+  const rows=ordered.map(s=>{
+    const it=grp.items.find(x=>x.stat===s),has=!!findRow(g,s);
+    return `<div class="pk${has?'':' na'}"><label class="ck"><input type="checkbox" data-bind="pk-stat" data-grp="${key}" data-stat="${esc(s)}"${it?' checked':''}>${esc(s)}</label>`+
+      `<select class="tiersel" data-bind="pk-tier" data-grp="${key}" data-stat="${esc(s)}" aria-label="${esc(s)} 인정 단계"${it?'':' hidden'}>${tierOpts(it?it.tier:2)}</select></div>`;
+  }).join('');
+  return `<p class="lab" style="margin:12px 0 2px">스탯 고르기 (<span id="cnt-${key}">${grp.items.length}</span>개 선택)</p><div class="pick-grid">${rows}</div>`;
+}
+function groupBlock(key,title,hint,countLabel,count){
+  return `<div class="type">
+    <div class="type-head"><h3 style="margin:0;flex:1 1 160px">${title}</h3>
+      <label class="field" style="width:120px"><span class="lab">${countLabel}</span><input type="number" min="1" max="${MAXSLOT}" inputmode="numeric" data-bind="grp-n" data-grp="${key}" value="${count}"></label>
+</div>
+    <p class="small muted" style="margin:8px 0 0">${hint}</p>
+    ${pickerHtml(key)}
+    <p class="type-info" id="ti-${key}"></p></div>`;
+}
+function linesPanel(){
+  const L=S.lines;
+  return `<div class="card">
+    <h2 class="step"><span class="n">2</span>원하는 옵션 고르기</h2>
+    <p class="muted">필수 옵션과, 함께 나오면 좋은 알파 옵션을 고르세요. 알파는 고른 것 중 하나만 나와도 돼요. 나머지 줄은 무엇이 나와도 상관없어요. 아래는 예시예요.</p>
+    ${groupBlock('req','필수 옵션','여기서 고른 스탯 중 하나가 나온 줄을 필수 줄로 세요. 스탯마다 인정할 단계를 정할 수 있어요.','필요한 줄 수',L.req.n)}
+    ${groupBlock('alpha','알파 옵션 (하나만 나와도 OK)','여기서 고른 스탯 중 하나가 나온 줄을 알파 줄로 세요. 하나도 고르지 않으면 필수 옵션만으로 계산해요.','알파 줄 수',L.alpha.m)}
+    <label class="ck"><input type="checkbox" data-bind="lines-more"${L.more?' checked':''}>필수 옵션이 알파 줄 수만큼 더 나와도 성공으로 인정해요 (예: 필수 옵션 2줄)</label>
+    <p class="notice" id="cond"></p>
+  </div>
+  <h2 class="step"><span class="n">3</span>결과</h2>
+  <div id="results"></div>
+  <div id="compare"></div>
+  ${luckCard('lines-used',S.lines.used)}`;
+}
+function linesCompute(gid){
+  const g=GROUPS[gid||curGid()],N=S.slots,Rg=S.lines.req,Ag=S.lines.alpha;
+  const rt=resolveGroups(g,[{items:Rg.items},{items:Ag.items}]);
+  const hasA=Ag.items.length>0,rn=groupName(Rg.items),an=groupName(Ag.items);
+  const n=Math.max(1,Math.floor(Rg.n)||1),m=Math.max(1,Math.floor(Ag.m)||1);
+  const scs=[];
+  if(hasA){scs.push({label:`${rn} ${n}줄 + 알파(${an}) ${m}줄`,req:[n,m]}); if(S.lines.more) scs.push({label:`${rn} ${n+m}줄 (필수 옵션이 더 나온 경우)`,req:[n+m,0]});}
+  else scs.push({label:`${rn} ${n}줄`,req:[n,0]});
+  const need=scs.map(s=>s.req[0]+s.req[1]);
+  const on=need.map(x=>x>0&&x<=N&&Rg.items.length>0);
+  const L=lineScenarios(rt.probs,N,scs.map(s=>s.req),on);
+  return {rt,scs,need,on,L,N,rn,an,n,m,hasA};
+}
+function resultLines(){
+  const c=linesCompute(),price=priceOf(curName()),noun=S.kind;
+  [['req','필수 옵션'],['alpha','알파 옵션']].forEach(([k,lab],gi)=>{
+    const el=$('#ti-'+k); if(!el) return; const inf=c.rt.infos[gi], items=S.lines[k].items;
+    if(!items.length){el.textContent=k==='req'?'스탯을 하나 이상 골라 주세요.':'고르지 않았어요. 필수 옵션만으로 계산해요.';return;}
+    if(!inf.length){el.textContent=`이 석종에서는 ${lab}가 나오지 않아요. 다른 석종이나 인정 단계를 확인해 보세요.`;return;}
+    el.innerHTML=`한 줄이 이 옵션일 확률 <b>${pct(c.rt.probs[gi])}</b>. 인정되는 결과: `+inf.map(x=>`<span class="tier${x.tier}">${esc(x.stat)} ${TIER_NAMES[x.tier]}(${x.value})</span>`).join(', ');
+  });
+  const cond=$('#cond');
+  if(cond){
+    cond.innerHTML=c.hasA
+      ?`성공 조건: <b>${esc(c.rn)} ${c.n}줄 + 알파(${esc(c.an)}) ${c.m}줄</b>${S.lines.more?` 또는 <b>${esc(c.rn)} ${c.n+c.m}줄</b>`:''}. 나머지 줄은 상관없어요.`
+      :`성공 조건: <b>${esc(c.rn)} ${c.n}줄</b>. 나머지 줄은 상관없어요.`;
+  }
+  const out=[priceNotice([curName()])];
+  if(c.rt.overlap.length) out.push(`<p class="warn">알파 옵션에 필수 옵션과 겹치는 스탯이 있어요 (${esc(c.rt.overlap.join(', '))}). 필수 옵션으로 먼저 세요.</p>`);
+  if(!S.lines.req.items.length){
+    out.push('<div class="notice">필수 옵션을 하나 이상 골라 주세요.</div>');
+  }else if(!c.on.some(Boolean)){
+    out.push(`<div class="notice">필요한 줄이 줄 수(${c.N}줄)보다 많아요. 줄 수를 늘리거나 필요한 줄 수를 줄여 주세요.</div>`);
+  }else{
+    const nOn=c.on.filter(Boolean).length;
+    out.push(gemHtml(costInfo(c.L.union,price,S.per,S.badQ,S.goodQ),nOn>1?'조건 중 하나라도 나오면 성공 · 평균 비용':'조건이 나오면 성공 · 평균 비용',noun));
+  }
+  const rows=c.scs.map((sc,i)=>{
+    let cells;
+    if(c.need[i]>c.N) cells=`<td colspan="5" class="warn" style="text-align:left">줄 수(${c.N})보다 많은 줄이 필요해요</td>`;
+    else{const ci=costInfo(c.L.per[i],price,S.per,S.badQ,S.goodQ);
+      cells=ci.ok?`<td>${pct(ci.P)}</td><td>${fmtInt(ci.stones)}개</td><td><b>${kina(ci.cost)}</b></td><td>${kina(ci.goodCost)}</td><td>${kina(ci.badCost)}</td>`:'<td colspan="5" class="warn" style="text-align:left">이 석종에서는 나올 수 없어요</td>';}
+    return `<tr><td class="lab-c">${esc(sc.label)}</td>${cells}</tr>`;
+  }).join('');
+  out.push(`<div class="card"><h3 style="margin-top:0">조건별 결과</h3><div class="scroll"><table class="t"><thead><tr><th class="lab-c">조건</th><th>한 번에 성공</th><th>평균 ${noun}</th><th>평균 비용</th><th>운 좋음(${Math.round(S.goodQ*100)}%) 비용</th><th>운 나쁨(${Math.round(S.badQ*100)}%) 비용</th></tr></thead><tbody>${rows}</tbody></table></div>
+    <p class="muted small">${noun} 1개로 모든 줄이 한 번에 새로 정해지고, 줄마다 따로 뽑힌다고 계산했어요. 평균은 여러 번 반복했을 때의 평균이고, 운 좋음 비용은 ${Math.round(S.goodQ*100)}%만 그 안에 끝나는 빠른 경우, 운 나쁨 비용은 ${Math.round(S.badQ*100)}%가 그 안에 성공하는 예산이에요.</p></div>`);
+  $('#results').innerHTML=out.join('');
+  const cp=$('#compare'); if(cp) cp.innerHTML=S.lines.req.items.length?cmpTableHtml(cmpRowsLines()):'';
+  const lo=$('#luckout'); if(lo) lo.innerHTML=(S.lines.req.items.length&&c.on.some(Boolean))?luckHtml(c.L.union,S.lines.used):'<p class="muted small">먼저 위에서 원하는 옵션을 정해 주세요.</p>';
+}
+function gemHtml(ci,label,noun){
+  if(!ci.ok) return `<div class="gem"><p class="gem-lab">${label}</p><p class="gem-num">달성 불가</p><p class="gem-sub">이 설정에서는 성공할 방법이 없어요. 목표를 낮추거나 줄 수·석종을 바꿔 보세요.</p></div>`;
+  return `<div class="gem"><p class="gem-lab">${label}</p><p class="gem-num">${kina(ci.cost)}</p>
+    <p class="gem-sub">평균 ${noun} ${fmtInt(ci.stones)}개 (1개 ${fmtInt(priceOf(curName()))}키나 기준), 한 번에 성공할 확률 ${pct(ci.P)}</p>
+    <div class="gem-grid"><div><b>운 좋음 (${Math.round(S.goodQ*100)}%가 끝남)</b><span>${noun} ${fmtInt(ci.good)}개<br>${kina(ci.goodCost)}</span></div>
+    <div><b>운 보통 (절반이 끝남)</b><span>${noun} ${fmtInt(ci.med)}개<br>${kina(ci.medCost)}</span></div>
+    <div><b>운 나쁨 (${Math.round(S.badQ*100)}%가 끝남)</b><span>${noun} ${fmtInt(ci.bad)}개<br>${kina(ci.badCost)}</span></div></div></div>`;
+}
+function priceNotice(names){
+  const un=names.filter(n=>!S.priceSet[n]); if(!un.length) return '';
+  return `<div class="alert"><div><b>가격이 아직 임시값이에요.</b> ${names.length===1?esc(names[0])+' 1개의 실제 가격을':'각 석종의 실제 가격을'} ‘가격 설정’ 탭에서 넣어야 비용이 정확해요.</div><button type="button" class="btn" data-act="tab" data-tab="set">가격 넣으러 가기</button></div>`;
+}
+function luckCard(bind,val){
+  return `<div class="card" id="luckcard"><h2>운 확인하기</h2>
+    <p class="muted">실제로 쓴 개수를 넣으면, 같은 도전을 한 사람들 중에서 내 운이 어느 정도인지 알려줘요. 위에서 고른 마석, 줄 수, 옵션 기준이에요.</p>
+    <label class="field" style="max-width:260px"><span class="lab">쓴 ${S.kind} 개수</span><input type="number" min="1" inputmode="numeric" data-bind="${bind}" placeholder="예: 1200" value="${val||''}"></label>
+    <div id="luckout"></div></div>`;
+}
+/* 운 확인 결과 */
+function luckHtml(P,used){
+  const u=+used||0, noun=S.kind;
+  if(!(u>0)) return '<p class="muted small">쓴 개수를 입력하면 운이 어느 정도인지 알려드려요.</p>';
+  const l=luckInfo(P,u,S.per);
+  if(!l) return '<p class="muted small">이 설정에서는 성공할 방법이 없어 운을 계산할 수 없어요.</p>';
+  const pos=Math.min(98,Math.max(2,l.F*100));
+  return `<div class="luck"><p class="luck-title">${luckLabel(l.F)}</p>
+    <div class="luckbar" role="img" aria-label="운 위치 ${pct(l.F)}"><span style="left:${pos}%"></span></div>
+    <div class="luckends"><span>운 좋음</span><span>운 나쁨</span></div>
+    <p>${noun} ${fmtInt(u)}개 안에 성공하는 사람은 <b>${pct(l.F)}</b>, 그보다 더 오래 걸리는 사람은 <b>${pct(Math.max(0,l.G))}</b>이에요.</p>
+    <p class="muted small">평균은 약 ${fmtInt(l.mean)}개예요. 쓰신 개수는 평균의 ${Math.round(u/l.mean*100)/100}배예요.</p></div>`;
+}
+
+/* ---------- 탭: 목표값 ---------- */
+function statChecklist(bind,list){
+  const g=curG();
+  const ordered=ALL_STATS.filter(x=>findRow(g,x)).concat(ALL_STATS.filter(x=>!findRow(g,x)));
+  return ordered.map(x=>{const has=!!findRow(g,x),w=wt(x);
+    return `<div class="pk${has?'':' na'}"><label class="ck"><input type="checkbox" data-bind="${bind}" data-stat="${esc(x)}"${list.includes(x)?' checked':''}>${esc(x)}</label><span class="wtag" data-wstat="${esc(x)}">${w!==1&&list.includes(x)?'×'+fmtW(w):''}</span></div>`;}).join('');
+}
+function neededSources(){
+  const set=[]; for(const st of S.sum.stats) for(const k of (GROW[st]||[])) if(!set.includes(k)) set.push(k);
+  return MY_ORDER.filter(k=>set.includes(k));
+}
+function mystatsHtml(){
+  const need=neededSources();
+  if(!need.length) return '<p class="muted small">명중·회피·치명타·치명타 저항·막기·생명력을 고르면, 가중치 계산에 필요한 내 캐릭터 스탯 입력칸이 여기에 나타나요.</p>';
+  return `<div class="mystats"><p class="lab" style="margin:16px 0 4px">내 스탯 (고른 옵션에 필요한 것만)</p>
+    <p class="muted small">캐릭터 정보에 보이는 점수를 그대로 넣으세요. 점수 10당 +1%로 계산해서 마석 수치에 자동으로 곱해요. 모르면 비워 두세요.</p>
+    <div class="kv">${need.map(k=>`<label>${esc(k)} <span class="small">(${MYSTAT_INFO[k]})</span><input type="number" min="0" inputmode="numeric" data-bind="my-stat" data-name="${esc(k)}" placeholder="예: 399" value="${S.my[k]||''}"></label>`).join('')}</div></div>`;
+}
+function refreshTags(){$$('[data-wstat]').forEach(e=>{const x=e.dataset.wstat,w=wt(x);e.textContent=(w!==1&&S.sum.stats.includes(x))?'×'+fmtW(w):'';});}
+function sumPanel(){
+  const st=S.sum.stats;
+  return `<div class="card"><h2 class="step"><span class="n">2</span>목표값 정하기</h2>
+    <p class="muted">고른 스탯이 나온 줄의 수치를 모두 더해서 목표값 이상이면 성공이에요. 명중·회피·치명타·치명타 저항·막기·생명력은 내 스탯에 따른 증가율이 자동으로 곱해져요. 공격력·방어력·정신력·피해 증폭은 가중치 없이 그대로 계산해요.</p>
+    <label class="field" style="max-width:240px"><span class="lab">목표값 (이상)</span><input type="number" inputmode="decimal" data-bind="sum-target" value="${S.sum.target}"></label>
+    <p class="lab" style="margin:14px 0 2px">스탯 고르기 (<span id="cnt-sum">${st.length}</span>개 선택)</p>
+    <div class="pick-grid">${statChecklist('sum-stat',st)}</div>
+    <div id="mystats">${mystatsHtml()}</div>
+    <p class="type-info" id="sum-info"></p></div>
+  <h2 class="step"><span class="n">3</span>결과</h2>
+  <div id="results"></div>
+  <div id="compare"></div>
+  ${luckCard('sum-used',S.sum.used)}`;
+}
+function sumOne(gid,stats,T,N){
+  const g=GROUPS[gid]; const {out,missing}=sumOutcomes(g,stats,wt);
+  const P=out.length?pGE(sumDist(out,N),T):0;
+  const max=out.length?N*Math.max.apply(null,out.map(o=>o.v)):0;
+  return {P,max,missing,has:out.length>0};
+}
+function resultSum(){
+  const N=S.slots,price=priceOf(curName()),noun=S.kind,T=+S.sum.target||0,g=curG(),st=S.sum.stats;
+  const r=sumOne(curGid(),st,T,N);
+  const info=$('#sum-info');
+  if(info){
+    const have=st.filter(x=>findRow(g,x));
+    const ws=have.filter(x=>wt(x)!==1).map(x=>`${esc(x)} ×${fmtW(wt(x))}`);
+    info.innerHTML=(ws.length?'적용 가중치: '+ws.join(', ')+'. ':'')+(r.missing.length?'고른 스탯 중 이 석종에서 나오지 않는 것은 빼고 계산해요.':'');
+  }
+  const out=[priceNotice([curName()])];
+  if(!r.has) out.push('<div class="notice">이 석종에서 나오는 스탯을 하나 이상 골라 주세요.</div>');
+  else{
+    const ci=costInfo(r.P,price,S.per,S.badQ,S.goodQ);
+    out.push(gemHtml(ci,'목표값 이상이 되면 성공 · 평균 비용',noun));
+    if(!ci.ok) out.push(`<p class="muted">${N}줄의 합 최대값은 ${Math.round(r.max*100)/100}이에요. 목표값이 이보다 크면 달성할 수 없어요.</p>`);
+  }
+  $('#results').innerHTML=out.join('');
+  const cp=$('#compare'); if(cp) cp.innerHTML=cmpTableHtml(cmpRowsSum());
+  const lo=$('#luckout'); if(lo){const ci=r.has?costInfo(r.P,price,S.per,S.badQ,S.goodQ):{ok:false}; lo.innerHTML=ci.ok?luckHtml(r.P,S.sum.used):'<p class="muted small">먼저 위에서 목표값을 정해 주세요.</p>';}
+}
+
+/* ---------- 등급별 비교 (원하는 줄, 목표값 탭 공통) ---------- */
+const CMP_ORDER=[['하급','일반'],['중급','일반'],['상급','일반'],['하급','심연'],['중급','심연'],['상급','심연']];
+function cmpRowsLines(){
+  return CMP_ORDER.map(([gr,fa])=>{
+    const gid=gidOf(gr,fa),name=stoneName(gr,fa,S.kind),c=linesCompute(gid);
+    const ok=S.lines.req.items.length&&c.on.some(Boolean);
+    return {name,cur:gid===curGid(),ci:ok?costInfo(c.L.union,priceOf(name),S.per,S.badQ,S.goodQ):{ok:false}};
+  });
+}
+function cmpRowsSum(){
+  const T=+S.sum.target||0;
+  return CMP_ORDER.map(([gr,fa])=>{
+    const gid=gidOf(gr,fa),name=stoneName(gr,fa,S.kind),r=sumOne(gid,S.sum.stats,T,S.slots);
+    return {name,cur:gid===curGid(),ci:r.has?costInfo(r.P,priceOf(name),S.per,S.badQ,S.goodQ):{ok:false}};
+  });
+}
+function cmpTableHtml(rows){
+  const noun=S.kind;
+  const allSet=rows.every(r=>S.priceSet[r.name]);
+  const best=allSet?rows.filter(r=>r.ci.ok).reduce((m,r)=>(!m||r.ci.cost<m.ci.cost)?r:m,null):null;
+  const body=rows.map(r=>`<tr${r.cur?' class="cur"':''}><td class="lab-c">${esc(r.name)}${r.cur?' <span class="muted small">(지금 선택)</span>':''}${S.priceSet[r.name]?'':' <span class="muted small">임시 가격</span>'}${best&&r===best?'<span class="badge">가장 저렴</span>':''}</td>`+
+    (r.ci.ok?`<td>${pct(r.ci.P)}</td><td>${fmtInt(r.ci.stones)}개</td><td><b>${kina(r.ci.cost)}</b></td><td>${kina(r.ci.goodCost)}</td><td>${kina(r.ci.badCost)}</td>`:'<td colspan="5" class="warn" style="text-align:left">달성 불가</td>')+'</tr>').join('');
+  return `<div class="card"><h2>등급별 비교</h2>
+    <p class="muted small">위에서 정한 목표를 하급, 중급, 상급의 일반 석과 심연 석 6개 등급에서 비교해요. ${noun} 가격과 줄 수(${S.slots}줄) 기준이에요.</p>
+    ${allSet?'':(S.priceSet[curName()]?'<div class="alert"><div><b>일부 석종의 가격이 아직 임시값이에요.</b> 비용 비교가 정확하지 않아요. ‘가격 설정’ 탭에서 실제 가격을 넣어 주세요. 개수는 가격과 상관없이 비교할 수 있어요.</div><button type="button" class="btn" data-act="tab" data-tab="set">가격 넣으러 가기</button></div>':'<p class="warn small">일부 석종의 가격이 임시값이라 비용 비교가 정확하지 않아요. 개수는 가격과 상관없이 비교할 수 있어요.</p>')}
+    <div class="scroll"><table class="t"><thead><tr><th class="lab-c">석종</th><th>한 번에 성공</th><th>평균 ${noun}</th><th>평균 비용</th><th>운 좋음(${Math.round(S.goodQ*100)}%) 비용</th><th>운 나쁨(${Math.round(S.badQ*100)}%) 비용</th></tr></thead><tbody>${body}</tbody></table></div>
+    <p class="muted small">‘달성 불가’는 그 등급에서 목표가 나올 수 없다는 뜻이에요. 일반 석에는 PVP 스탯이 없고, 하급 일반 석에는 최상급이 없어요.</p></div>`;
+}
+
+/* ---------- 탭: 가격 설정 ---------- */
+function setPanel(){
+  const done=STONE_NAMES.filter(n=>S.priceSet[n]).length;
+  const prices=STONE_NAMES.map(n=>`<label class="${S.priceSet[n]?'':'unset'}">${esc(n)}<span class="utag">임시값</span><input type="number" min="0" inputmode="numeric" data-bind="price-set" data-name="${esc(n)}" value="${priceOf(n)}"></label>`).join('');
+  return `<div class="card strong"><h2>먼저 가격을 넣어 주세요</h2>
+    <p class="muted">마석·영석 1개 가격이에요. 가격을 넣어야 비용이 정확하게 나와요. 쓰는 석종만 넣어도 돼요. 입력 전에는 임시값으로 계산돼요. <b id="pcount">${done}/12종 입력됨</b></p><div class="kv">${prices}</div></div>
+  <div class="card"><h2>계산 옵션</h2><div class="grid2">
+    <label class="field"><span class="lab">1회 굴릴 때 드는 마석 개수</span><input type="number" min="1" inputmode="numeric" data-bind="per" value="${S.per}"></label>
+    <label class="field"><span class="lab">운 좋음 기준 (이 확률로만 끝나는 빠른 경우)</span><select data-bind="goodq">${[0.01,0.05,0.1,0.25].map(q=>`<option value="${q}"${S.goodQ===q?' selected':''}>${Math.round(q*100)}%</option>`).join('')}</select></label>
+    <label class="field"><span class="lab">운 나쁨 기준 (이 확률로 성공하는 비용)</span><select data-bind="badq">${[0.75,0.9,0.95,0.99].map(q=>`<option value="${q}"${S.badQ===q?' selected':''}>${Math.round(q*100)}%</option>`).join('')}</select></label>
+  </div><div class="row"><button type="button" class="btn danger" data-act="reset">저장된 값 모두 처음으로 되돌리기</button></div></div>`;
+}
+
+/* ---------- 탭: 확률표·검증 ---------- */
+const URLS={'심연_하급':['lesser-abyssal-manastone','lesser-abyssal-spirit-stone'],'심연_중급':['intermediate-abyssal-manastone','intermediate-abyssal-spirit-stone'],'심연_상급':['greater-abyssal-manastone','greater-abyssal-spirit-stone'],
+  '일반_하급':['lesser-manastone','lesser-spirit-stone'],'일반_중급':['intermediate-manastone','intermediate-spirit-stone'],'일반_상급':['greater-manastone','greater-spirit-stone']};
+function dataPanel(){
+  const gid=S.dataGid,g=GROUPS[gid];
+  const opts=Object.keys(GROUPS).map(k=>`<option value="${k}"${k===gid?' selected':''}>${GROUPS[k].label}</option>`).join('');
+  const sums=[0,0,0,0]; 
+  const rows=g.rows.map(r=>{const ps=g.tiers.map(t=>t*r[4]);ps.forEach((p,i)=>sums[i]+=p);sums[3]+=r[4];
+    return `<tr><td class="lab-c">${esc(r[0])}</td>${[0,1,2].map(i=>g.tiers[i]>0?`<td>${r[1+i]}</td>`:'<td>-</td>').join('')}<td>${Math.round(r[4]*10000)/100}%</td>${[0,1,2].map(i=>g.tiers[i]>0?`<td>${Math.round(ps[i]*100000)/1000}%</td>`:'<td>-</td>').join('')}</tr>`;}).join('');
+  const base='https://gamewith.ai/aion2/ko/manastones/';
+  return `<div class="card"><h2>확률표</h2>
+    <p class="muted">같은 등급의 마석과 영석은 확률표가 같아요. 단계는 ${tiersText(g)}로 정해지고, 그 단계 안에서 스탯이 정해져요.</p>
+    <div class="row"><select data-bind="data-gid" aria-label="등급 선택">${opts}</select></div>
+    <div class="scroll"><table class="t"><thead><tr><th class="lab-c">스탯</th><th class="tier0">기본 수치</th><th class="tier1">상급 수치</th><th class="tier2">최상급 수치</th><th>단계 내 비율</th><th class="tier0">기본 확률</th><th class="tier1">상급 확률</th><th class="tier2">최상급 확률</th></tr></thead><tbody>${rows}</tbody></table></div>
+    <p class="small ${Math.abs(sums[3]-1)<1e-9?'ok':'warn'}">단계 내 비율 합계 ${Math.round(sums[3]*10000)/100}%</p>
+    <p class="small">출처: <a href="${base+URLS[gid][0]}" target="_blank" rel="noopener">마석 표</a>, <a href="${base+URLS[gid][1]}" target="_blank" rel="noopener">영석 표</a>. 한국 서비스 공식 확률(공개 버전 ${esc(META.basis)}) 기준이에요.</p></div>
+  <div class="card"><h2>데이터 검증</h2>
+    <p class="muted">확률표를 다른 출처와 맞춰 본 결과예요. <b>공개 버전 ${esc(META.basis)} 기준</b>이라, 확률이 바뀐 뒤에는 다시 확인해야 해요.</p>
+    <table class="t"><tbody>
+     <tr><td class="lab-c">등급 확률 (중급·상급 50/35/15%, 하급 70/30%)</td><td class="ok">일치</td></tr>
+     <tr><td class="lab-c">옵션 종류 수 (하급·중급 심연 16종, 상급 심연 22종)</td><td class="ok">일치</td></tr>
+     <tr><td class="lab-c">상급 심연 마석 최상급 피해 증폭 0.075%</td><td class="ok">일치</td></tr>
+     <tr><td class="lab-c">같은 등급의 마석과 영석 확률이 같음</td><td class="ok">일치</td></tr>
+     <tr><td class="lab-c">상급 영석 화면 (공격력 +10 최상급, 생명력 +100 상급)</td><td class="ok">일치</td></tr>
+     <tr><td class="lab-c">스탯별 수치와 단계 내 비율</td><td class="warn">다른 출처에서 확인 못함</td></tr></tbody></table>
+    <p class="muted small">비교한 출처는 독립 계산기 사이트(buson2.com)와 게임 커뮤니티 글이에요. 스탯별 수치는 공식 확률 페이지(probability.plaync.com/aion2)에서 직접 확인해 보세요. 계산은 별도 방법(전수 계산, 몬테카를로 시뮬레이션)으로도 맞춰 봤어요.</p></div>
+  <div class="card"><h2>업데이트 내역</h2>
+    <p class="muted small">확률 기준: 공식 공개 버전 ${esc(META.basis)} · 마지막 업데이트: ${esc(META.updated)}</p>
+    <table class="t"><tbody>${(META.log||[]).map(l=>`<tr><td style="white-space:nowrap;width:1%">${esc(l[0])}</td><td class="lab-c">${esc(l[1])}</td></tr>`).join('')||'<tr><td class="muted">내역이 없어요.</td></tr>'}</tbody></table></div>`;
+}
+
+/* ---------- 렌더링과 갱신 ---------- */
+function renderPanel(){
+  const p=$('#panel');
+  p.innerHTML=S.tab==='lines'?linesPanel():S.tab==='sum'?sumPanel():S.tab==='set'?setPanel():dataPanel();
+  updateResults();
+}
+function updateResults(){
+  if(S.tab==='lines'&&$('#results')) resultLines();
+  else if(S.tab==='sum') resultSum();
+}
+function renderFoot(){const e=$('#datanote'); if(e) e.innerHTML=`확률 기준: 한국 서비스 공식 확률 공개 버전 <b>${esc(META.basis)}</b> · 데이터 마지막 업데이트 <b>${esc(META.updated)}</b>`;}
+function renderAll(){renderBasics();renderTabs();renderPanel();renderFoot();}
+
+/* ---------- 이벤트 ---------- */
+const clampSlots=v=>Math.min(MAXSLOT,Math.max(1,Math.floor(+v)||1));
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-act]'); if(!b) return; const a=b.dataset.act;
+  if(a==='seg'){S[b.dataset.key]=b.dataset.val;save();renderAll();}
+  else if(a==='slotsel'){S.slots=+b.dataset.val===4?4:5;save();renderBasics();renderPanel();}
+  else if(a==='tab'){S.tab=b.dataset.tab;save();renderAll();}
+  else if(a==='reset'){
+    if(!b.dataset.armed){b.dataset.armed='1';b.textContent='정말 되돌릴까요? 한 번 더 누르세요';
+      setTimeout(()=>{delete b.dataset.armed;b.textContent='저장된 값 모두 처음으로 되돌리기';},4000);return;}
+    try{localStorage.removeItem(KEY);}catch(x){} S=clone(DEFAULT);renderAll();}
+});
+function onBind(e){
+  const el=e.target; const k=el.dataset&&el.dataset.bind; if(!k) return; const isInput=e.type==='input';
+  const id=el.dataset.id;
+  if(k==='grp-n'){const grp=S.lines[el.dataset.grp];const v=Math.max(1,Math.floor(+el.value||1)); if(el.dataset.grp==='req') grp.n=v; else grp.m=v; save(); updateResults(); return;}
+  if(k==='lines-more'){S.lines.more=el.checked;save();updateResults();return;}
+  if(k==='pk-stat'){const grp=S.lines[el.dataset.grp],s=el.dataset.stat;
+    if(el.checked){ if(!grp.items.some(x=>x.stat===s)) grp.items.push({stat:s,tier:2}); } else grp.items=grp.items.filter(x=>x.stat!==s);
+    const sel=el.closest('.pk').querySelector('select'); sel.hidden=!el.checked; const it=grp.items.find(x=>x.stat===s); if(it) sel.value=String(it.tier);
+    const cn=$('#cnt-'+el.dataset.grp); if(cn) cn.textContent=grp.items.length; save(); updateResults(); return;}
+  if(k==='pk-tier'){const it=S.lines[el.dataset.grp].items.find(x=>x.stat===el.dataset.stat); if(it){it.tier=+el.value;save();updateResults();} return;}
+  if(k==='sum-target'){S.sum.target=el.value===''?0:+el.value;save();updateResults();return;}
+  if(k==='sum-used'){S.sum.used=el.value;save();updateResults();return;}
+  if(k==='sum-stat'){const x=el.dataset.stat; S.sum.stats=el.checked?S.sum.stats.concat([x]).filter((v,i,a)=>a.indexOf(v)===i):S.sum.stats.filter(v=>v!==x); const cn=$('#cnt-sum'); if(cn) cn.textContent=S.sum.stats.length; const ms=$('#mystats'); if(ms) ms.innerHTML=mystatsHtml(); refreshTags(); save();updateResults();return;}
+  if(k==='price-set'){const nm=el.dataset.name;S.prices[nm]=Math.max(0,+el.value||0);if(el.value!==''){S.priceSet[nm]=true;el.closest('label').classList.remove('unset');}save();const pc=$('#pcount');if(pc)pc.textContent=STONE_NAMES.filter(n=>S.priceSet[n]).length+'/12종 입력됨';renderTabs();return;}
+  if(k==='my-stat'){S.my[el.dataset.name]=el.value===''?0:Math.max(0,+el.value||0);save();refreshTags();updateResults();return;}
+  if(k==='lines-used'){S.lines.used=el.value;save();updateResults();return;}
+  if(k==='sum-used'){const o=S.sum.rows.find(x=>x.id===id);if(o){o.used=el.value;save();updateResults();}return;}
+  if(k==='goodq'){S.goodQ=+el.value;save();return;}
+  if(k==='per'){S.per=Math.max(1,Math.floor(+el.value||1));save();return;}
+  if(k==='badq'){S.badQ=+el.value;save();return;}
+  if(k==='data-gid'){S.dataGid=el.value;save();renderPanel();return;}
+}
+document.addEventListener('input',onBind);
+document.addEventListener('change',onBind);
+document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.dataset&&d.dataset.did){S.ui.open[d.dataset.did]=d.open;save();}},true);
+
+renderAll();
+})();
+
+
+</script>
+</body>
+</html>
