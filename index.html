@@ -162,6 +162,13 @@ header h1{font-size:25px;color:#f3d9a0;text-shadow:0 0 18px #7c4dff,0 0 2px #000
 header .lede{color:#d9ccf7;text-shadow:0 1px 6px #0a0614}
 .card{backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 0 0 1px rgba(167,139,250,.08),0 8px 28px rgba(5,2,14,.5)}
 .seg button[aria-pressed="true"],.btn{box-shadow:0 0 14px rgba(167,139,250,.45)}
+#sumbar{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:5;display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--gem);color:var(--gem-ink);border:1px solid var(--accent);border-radius:14px;padding:10px 14px;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+#sumbar>div{display:flex;flex-direction:column;min-width:0;line-height:1.35}
+#sumbar span,#sumbar small{font-size:12px;opacity:.85}
+#sumbar b{font-size:19px;color:var(--gold)}
+#sumbar .btn{flex:0 0 auto}
+@media (min-width:721px){#sumbar{display:none}}
+@media (max-width:720px){.wrap{padding-bottom:130px}}
 </style>
 </head>
 <body>
@@ -180,6 +187,7 @@ header .lede{color:#d9ccf7;text-shadow:0 1px 6px #0a0614}
 <p>확률은 한국 서비스 공식 확률 정보를 기준으로 해요. 실제 게임 업데이트에 따라 달라질 수 있어요. 비용은 평균에 대한 계산이라 실제 결과는 운에 따라 크게 다를 수 있어요.</p>
 </footer>
 </div>
+<div id="sumbar" hidden><div><span>평균 비용</span><b id="sumbar-cost"></b><small id="sumbar-sub"></small></div><button type="button" class="btn" data-act="goresult">결과 보기</button></div>
 <script src="data.js"></script>
 <script>
 if(typeof GROUPS==='undefined'){document.body.innerHTML='<div style="padding:24px;font:16px sans-serif">확률 데이터 파일(data.js)을 찾지 못했어요. index.html과 data.js를 같은 폴더에 함께 올려 주세요.</div>';throw new Error('data.js not found');}
@@ -341,7 +349,7 @@ const DEFAULT={
     alpha:{m:1,items:[{stat:'공격력',tier:2},{stat:'무기 피해 증폭',tier:2},{stat:'치명타 피해 증폭',tier:2}]},more:true,used:''},
   sum:{stats:['추가 회피','PVP 회피'],target:70,used:''},
   priceSet:{},
-  dataGid:'일반_상급',ui:{open:{}}
+  budget:'',dataGid:'일반_상급',ui:{open:{}}
 };
 let S=load();
 function load(){
@@ -440,6 +448,7 @@ function linesPanel(){
   </div>
   <h2 class="step"><span class="n">3</span>결과</h2>
   <div id="results"></div>
+  ${budgetCard()}
   <div id="compare"></div>
   ${luckCard('lines-used',S.lines.used)}`;
 }
@@ -457,6 +466,7 @@ function linesCompute(gid){
   return {rt,scs,need,on,L,N,rn,an,n,m,hasA};
 }
 function resultLines(){
+  lastCi=null;
   const c=linesCompute(),price=priceOf(curName()),noun=S.kind;
   [['req','필수 옵션'],['alpha','알파 옵션']].forEach(([k,lab],gi)=>{
     const el=$('#ti-'+k); if(!el) return; const inf=c.rt.infos[gi], items=S.lines[k].items;
@@ -478,7 +488,8 @@ function resultLines(){
     out.push(`<div class="notice">필요한 줄이 줄 수(${c.N}줄)보다 많아요. 줄 수를 늘리거나 필요한 줄 수를 줄여 주세요.</div>`);
   }else{
     const nOn=c.on.filter(Boolean).length;
-    out.push(gemHtml(costInfo(c.L.union,price,S.per,S.badQ,S.goodQ),nOn>1?'조건 중 하나라도 나오면 성공 · 평균 비용':'조건이 나오면 성공 · 평균 비용',noun));
+    lastCi=costInfo(c.L.union,price,S.per,S.badQ,S.goodQ);
+    out.push(gemHtml(lastCi,nOn>1?'조건 중 하나라도 나오면 성공 · 평균 비용':'조건이 나오면 성공 · 평균 비용',noun));
   }
   const rows=c.scs.map((sc,i)=>{
     let cells;
@@ -555,6 +566,7 @@ function sumPanel(){
     <p class="type-info" id="sum-info"></p></div>
   <h2 class="step"><span class="n">3</span>결과</h2>
   <div id="results"></div>
+  ${budgetCard()}
   <div id="compare"></div>
   ${luckCard('sum-used',S.sum.used)}`;
 }
@@ -565,6 +577,7 @@ function sumOne(gid,stats,T,N){
   return {P,max,missing,has:out.length>0};
 }
 function resultSum(){
+  lastCi=null;
   const N=S.slots,price=priceOf(curName()),noun=S.kind,T=+S.sum.target||0,g=curG(),st=S.sum.stats;
   const r=sumOne(curGid(),st,T,N);
   const info=$('#sum-info');
@@ -577,6 +590,7 @@ function resultSum(){
   if(!r.has) out.push('<div class="notice">이 석종에서 나오는 스탯을 하나 이상 골라 주세요.</div>');
   else{
     const ci=costInfo(r.P,price,S.per,S.badQ,S.goodQ);
+    lastCi=ci;
     out.push(gemHtml(ci,'목표값 이상이 되면 성공 · 평균 비용',noun));
     if(!ci.ok) out.push(`<p class="muted">${N}줄의 합 최대값은 ${Math.round(r.max*100)/100}이에요. 목표값이 이보다 크면 달성할 수 없어요.</p>`);
   }
@@ -665,9 +679,53 @@ function renderPanel(){
   updateResults();
 }
 function updateResults(){
+  lastCi=null;
   if(S.tab==='lines'&&$('#results')) resultLines();
   else if(S.tab==='sum') resultSum();
+  renderBudget(); renderBar();
 }
+/* ---------- 예산으로 확인하기 ---------- */
+let lastCi=null;
+function budgetCard(){
+  return `<div class="card" id="budgetcard"><h2>예산으로 확인하기</h2>
+    <p class="muted">가진 키나를 넣으면 그 안에 성공할 확률을 알려줘요.</p>
+    <label class="field" style="max-width:260px"><span class="lab">예산 (억 키나)</span><input type="number" min="0" step="0.1" inputmode="decimal" data-bind="budget" placeholder="예: 3" value="${esc(S.budget||'')}"></label>
+    <div id="budgetout"></div></div>`;
+}
+function budgetInfo(){
+  const won=(+S.budget||0)*1e8, price=priceOf(curName());
+  if(!(won>0)||!lastCi||!lastCi.ok||!(price>0)) return null;
+  const tries=Math.floor(won/price/S.per+1e-9), stones=tries*S.per, P=lastCi.P;
+  const F=tries<1?0:(P>=1?1:-Math.expm1(tries*Math.log1p(-P)));
+  return {stones,tries,F,price};
+}
+function renderBudget(){
+  const el=$('#budgetout'); if(!el) return;
+  if(!(+S.budget>0)){el.innerHTML='<p class="muted small">예산을 입력하면 성공 확률이 나와요.</p>';return;}
+  if(!lastCi||!lastCi.ok){el.innerHTML='<p class="muted small">먼저 위에서 성공할 수 있는 조건을 정해 주세요.</p>';return;}
+  const b=budgetInfo();
+  if(!b){el.innerHTML='<p class="muted small">‘가격 설정’ 탭에서 0보다 큰 가격을 넣어 주세요.</p>';return;}
+  if(b.tries<1){el.innerHTML=`<p class="warn">이 예산으로는 한 번도 굴릴 수 없어요.</p>`;return;}
+  el.innerHTML=`<p class="luck-title" style="margin-top:12px">성공 확률 ${pct(b.F)}</p>
+    <p>${S.kind} <b>${fmtInt(b.stones)}개</b>를 살 수 있어요. 이 예산을 다 써도 실패할 확률은 ${pct(1-b.F)}예요.</p>
+    <p class="muted small">${esc(curName())} 1개 ${fmtInt(b.price)}키나${S.priceSet[curName()]?'':' (임시 가격)'} 기준이에요.</p>`;
+}
+/* ---------- 폰: 아래 고정 요약 ---------- */
+function renderBar(){
+  const bar=$('#sumbar'); if(!bar) return;
+  const gem=$('#results .gem'), a=document.activeElement;
+  const typing=a&&a.tagName==='INPUT'&&(a.type==='number'||a.type==='text');
+  let show=!!(gem&&lastCi&&lastCi.ok&&(S.tab==='lines'||S.tab==='sum')&&!typing);
+  if(show){const r=gem.getBoundingClientRect(); show=r.top>window.innerHeight-90||r.bottom<60;}
+  bar.hidden=!show; if(!show) return;
+  const b=budgetInfo();
+  $('#sumbar-cost').textContent=kina(lastCi.cost);
+  $('#sumbar-sub').textContent=`평균 ${fmtInt(lastCi.stones)}개`+(b?` · 예산 성공 ${pct(b.F)}`:'')+(S.priceSet[curName()]?'':' · 임시 가격');
+}
+window.addEventListener('scroll',renderBar,{passive:true});
+window.addEventListener('resize',renderBar);
+document.addEventListener('focusin',renderBar);
+document.addEventListener('focusout',()=>setTimeout(renderBar,50));
 function renderFoot(){const e=$('#datanote'); if(e) e.innerHTML=`확률 기준: 한국 서비스 공식 확률 공개 버전 <b>${esc(META.basis)}</b> · 데이터 마지막 업데이트 <b>${esc(META.updated)}</b>`;}
 function renderAll(){renderBasics();renderTabs();renderPanel();renderFoot();}
 
@@ -675,6 +733,7 @@ function renderAll(){renderBasics();renderTabs();renderPanel();renderFoot();}
 const clampSlots=v=>Math.min(MAXSLOT,Math.max(1,Math.floor(+v)||1));
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-act]'); if(!b) return; const a=b.dataset.act;
+  if(a==='goresult'){const g=$('#results .gem'); if(g) g.scrollIntoView({behavior:'smooth',block:'center'}); return;}
   if(a==='seg'){S[b.dataset.key]=b.dataset.val;save();renderAll();}
   else if(a==='slotsel'){S.slots=+b.dataset.val===4?4:5;save();renderBasics();renderPanel();}
   else if(a==='tab'){S.tab=b.dataset.tab;save();renderAll();}
@@ -693,6 +752,7 @@ function onBind(e){
     const sel=el.closest('.pk').querySelector('select'); sel.hidden=!el.checked; const it=grp.items.find(x=>x.stat===s); if(it) sel.value=String(it.tier);
     const cn=$('#cnt-'+el.dataset.grp); if(cn) cn.textContent=grp.items.length; save(); updateResults(); return;}
   if(k==='pk-tier'){const it=S.lines[el.dataset.grp].items.find(x=>x.stat===el.dataset.stat); if(it){it.tier=+el.value;save();updateResults();} return;}
+  if(k==='budget'){S.budget=el.value;save();renderBudget();return;}
   if(k==='sum-target'){S.sum.target=el.value===''?0:+el.value;save();updateResults();return;}
   if(k==='sum-used'){S.sum.used=el.value;save();updateResults();return;}
   if(k==='sum-stat'){const x=el.dataset.stat; S.sum.stats=el.checked?S.sum.stats.concat([x]).filter((v,i,a)=>a.indexOf(v)===i):S.sum.stats.filter(v=>v!==x); const cn=$('#cnt-sum'); if(cn) cn.textContent=S.sum.stats.length; const ms=$('#mystats'); if(ms) ms.innerHTML=mystatsHtml(); refreshTags(); save();updateResults();return;}
