@@ -10,11 +10,11 @@
 <meta property="og:title" content="아이온2 마석·영석 비용 계산기">
 <meta property="og:description" content="원하는 옵션 줄이나 목표값을 정하면 평균 몇 개, 몇 키나가 드는지 계산해요. 운 좋음·나쁨 구간과 등급별 비교도 있어요.">
 <meta property="og:url" content="https://akqpf1029-arch.github.io/mana-calc/">
-<meta property="og:image" content="https://akqpf1029-arch.github.io/mana-calc/og-crow.png">
+<meta property="og:image" content="https://akqpf1029-arch.github.io/mana-calc/og-dove.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0f1420">
+<meta name="theme-color" content="#141218">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
 :root{
@@ -148,20 +148,20 @@ option.na{color:#8A92AD}
 
 table.t tr.cur td{background:var(--soft)}
 
-/* ===== 까마귀 테마 (이 블록만 지우면 원래 모양) ===== */
+/* ===== 흰둘기 테마 ===== */
 :root,:root[data-theme="light"],:root[data-theme="dark"],:root:not([data-theme="light"]){
-  --bg:#0a0614; --surface:rgba(26,14,52,.88); --ink:#f1eafe; --muted:#bfaee6; --line:#3b2872; --soft:#2a1b52;
-  --accent:#a78bfa; --accent-ink:#140a2c; --gem:#0d0720; --gem-ink:#f3d9a0; --gold:#f3d9a0;
-  --ok:#5ED19B; --warn:#ff8a95; --t0:#b6a9d8; --t1:#6fe0d2; --t2:#f3c874; color-scheme:dark;
+  --bg:#141218; --surface:#1f1c24; --ink:#fff8e6; --muted:#c5bfd0; --line:#3a3544; --soft:#2a2631;
+  --accent:#ffd93b; --accent-ink:#1b1410; --gem:#0f0d13; --gem-ink:#fff8e6; --gold:#ffd93b;
+  --ok:#5ED19B; --warn:#ff8a95; --t0:#c5bfd0; --t1:#6fe0d2; --t2:#f3c874; color-scheme:dark;
 }
-body{background:radial-gradient(ellipse 80% 40% at 50% 0%,#3a2080 0%,#1b0f3b 45%,#0a0614 80%) fixed,#0a0614}
-body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.85;
-  background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22900%22%20height%3D%221300%22%20viewBox%3D%220%200%20900%201300%22%3E%3Cdefs%3E%3CradialGradient%20id%3D%22m%22%20cx%3D%2250%25%22%20cy%3D%2250%25%22%20r%3D%2250%25%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23c9a7ff%22%20stop-opacity%3D%22.35%22%2F%3E%3Cstop%20offset%3D%22.6%22%20stop-color%3D%22%237c4dff%22%20stop-opacity%3D%22.12%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%237c4dff%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%3C%2Fdefs%3E%3Ccircle%20cx%3D%22450%22%20cy%3D%22240%22%20r%3D%22380%22%20fill%3D%22url%28%23m%29%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23b79bff%22%20stroke-opacity%3D%22.28%22%3E%3Ccircle%20cx%3D%22450%22%20cy%3D%22240%22%20r%3D%22250%22%20stroke-width%3D%222%22%2F%3E%3Ccircle%20cx%3D%22450%22%20cy%3D%22240%22%20r%3D%22280%22%20stroke-width%3D%221%22%20stroke-dasharray%3D%223%209%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%230c0618%22%20stroke%3D%22%238b5cf6%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%221.6%22%20stroke-linejoin%3D%22round%22%3E%3Cg%20transform%3D%22translate%2820%2070%29%20rotate%28-8%29%20scale%281.9%201.9%29%22%3E%3Cpath%20d%3D%22M60%2056%20C75%2044%20110%2044%20126%2050%20L126%2058%20C110%2064%2080%2066%2060%2056%20Z%22%2F%3E%3Ccircle%20cx%3D%22128%22%20cy%3D%2248%22%20r%3D%229%22%2F%3E%3Cpath%20d%3D%22M135%2045%20L154%2050%20L135%2054%20Z%22%2F%3E%3Cpath%20d%3D%22M62%2056%20L26%2060%20L24%2068%20L36%2067%20L30%2076%20L62%2063%20Z%22%2F%3E%3Cpath%20d%3D%22M90%2048%20C86%2024%2066%208%2038%202%20L46%2013%20L33%2013%20L45%2021%20L33%2024%20L46%2031%20L40%2035%20C60%2036%2078%2044%2086%2054%20Z%22%2F%3E%3Cpath%20d%3D%22M92%2057%20C106%2080%2098%2096%2076%20105%20L81%2092%20L70%2095%20L79%2084%20L68%2085%20C82%2076%2088%2068%2088%2060%20Z%22%2F%3E%3Ccircle%20cx%3D%22131%22%20cy%3D%2246%22%20r%3D%221.8%22%20fill%3D%22%23ff4d5e%22%20stroke%3D%22none%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28860%2030%29%20rotate%288%29%20scale%28-1.5%201.5%29%22%3E%3Cpath%20d%3D%22M60%2056%20C75%2044%20110%2044%20126%2050%20L126%2058%20C110%2064%2080%2066%2060%2056%20Z%22%2F%3E%3Ccircle%20cx%3D%22128%22%20cy%3D%2248%22%20r%3D%229%22%2F%3E%3Cpath%20d%3D%22M135%2045%20L154%2050%20L135%2054%20Z%22%2F%3E%3Cpath%20d%3D%22M62%2056%20L26%2060%20L24%2068%20L36%2067%20L30%2076%20L62%2063%20Z%22%2F%3E%3Cpath%20d%3D%22M90%2048%20C86%2024%2066%208%2038%202%20L46%2013%20L33%2013%20L45%2021%20L33%2024%20L46%2031%20L40%2035%20C60%2036%2078%2044%2086%2054%20Z%22%2F%3E%3Cpath%20d%3D%22M92%2057%20C106%2080%2098%2096%2076%20105%20L81%2092%20L70%2095%20L79%2084%20L68%2085%20C82%2076%2088%2068%2088%2060%20Z%22%2F%3E%3Ccircle%20cx%3D%22131%22%20cy%3D%2246%22%20r%3D%221.8%22%20fill%3D%22%23ff4d5e%22%20stroke%3D%22none%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28250%20330%29%20rotate%28-4%29%20scale%280.9%200.9%29%22%3E%3Cpath%20d%3D%22M60%2056%20C75%2044%20110%2044%20126%2050%20L126%2058%20C110%2064%2080%2066%2060%2056%20Z%22%2F%3E%3Ccircle%20cx%3D%22128%22%20cy%3D%2248%22%20r%3D%229%22%2F%3E%3Cpath%20d%3D%22M135%2045%20L154%2050%20L135%2054%20Z%22%2F%3E%3Cpath%20d%3D%22M62%2056%20L26%2060%20L24%2068%20L36%2067%20L30%2076%20L62%2063%20Z%22%2F%3E%3Cpath%20d%3D%22M90%2048%20C86%2024%2066%208%2038%202%20L46%2013%20L33%2013%20L45%2021%20L33%2024%20L46%2031%20L40%2035%20C60%2036%2078%2044%2086%2054%20Z%22%2F%3E%3Cpath%20d%3D%22M92%2057%20C106%2080%2098%2096%2076%20105%20L81%2092%20L70%2095%20L79%2084%20L68%2085%20C82%2076%2088%2068%2088%2060%20Z%22%2F%3E%3Ccircle%20cx%3D%22131%22%20cy%3D%2246%22%20r%3D%221.8%22%20fill%3D%22%23ff4d5e%22%20stroke%3D%22none%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28640%20190%29%20rotate%286%29%20scale%28-1.1%201.1%29%22%3E%3Cpath%20d%3D%22M60%2056%20C75%2044%20110%2044%20126%2050%20L126%2058%20C110%2064%2080%2066%2060%2056%20Z%22%2F%3E%3Ccircle%20cx%3D%22128%22%20cy%3D%2248%22%20r%3D%229%22%2F%3E%3Cpath%20d%3D%22M135%2045%20L154%2050%20L135%2054%20Z%22%2F%3E%3Cpath%20d%3D%22M62%2056%20L26%2060%20L24%2068%20L36%2067%20L30%2076%20L62%2063%20Z%22%2F%3E%3Cpath%20d%3D%22M90%2048%20C86%2024%2066%208%2038%202%20L46%2013%20L33%2013%20L45%2021%20L33%2024%20L46%2031%20L40%2035%20C60%2036%2078%2044%2086%2054%20Z%22%2F%3E%3Cpath%20d%3D%22M92%2057%20C106%2080%2098%2096%2076%20105%20L81%2092%20L70%2095%20L79%2084%20L68%2085%20C82%2076%2088%2068%2088%2060%20Z%22%2F%3E%3Ccircle%20cx%3D%22131%22%20cy%3D%2246%22%20r%3D%221.8%22%20fill%3D%22%23ff4d5e%22%20stroke%3D%22none%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28850%20700%29%20rotate%28-12%29%20scale%28-1.6%201.6%29%22%3E%3Cpath%20d%3D%22M60%2056%20C75%2044%20110%2044%20126%2050%20L126%2058%20C110%2064%2080%2066%2060%2056%20Z%22%2F%3E%3Ccircle%20cx%3D%22128%22%20cy%3D%2248%22%20r%3D%229%22%2F%3E%3Cpath%20d%3D%22M135%2045%20L154%2050%20L135%2054%20Z%22%2F%3E%3Cpath%20d%3D%22M62%2056%20L26%2060%20L24%2068%20L36%2067%20L30%2076%20L62%2063%20Z%22%2F%3E%3Cpath%20d%3D%22M90%2048%20C86%2024%2066%208%2038%202%20L46%2013%20L33%2013%20L45%2021%20L33%2024%20L46%2031%20L40%2035%20C60%2036%2078%2044%2086%2054%20Z%22%2F%3E%3Cpath%20d%3D%22M92%2057%20C106%2080%2098%2096%2076%20105%20L81%2092%20L70%2095%20L79%2084%20L68%2085%20C82%2076%2088%2068%2088%2060%20Z%22%2F%3E%3Ccircle%20cx%3D%22131%22%20cy%3D%2246%22%20r%3D%221.8%22%20fill%3D%22%23ff4d5e%22%20stroke%3D%22none%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28-10%20900%29%20rotate%2810%29%20scale%281.4%201.4%29%22%3E%3Cpath%20d%3D%22M60%2056%20C75%2044%20110%2044%20126%2050%20L126%2058%20C110%2064%2080%2066%2060%2056%20Z%22%2F%3E%3Ccircle%20cx%3D%22128%22%20cy%3D%2248%22%20r%3D%229%22%2F%3E%3Cpath%20d%3D%22M135%2045%20L154%2050%20L135%2054%20Z%22%2F%3E%3Cpath%20d%3D%22M62%2056%20L26%2060%20L24%2068%20L36%2067%20L30%2076%20L62%2063%20Z%22%2F%3E%3Cpath%20d%3D%22M90%2048%20C86%2024%2066%208%2038%202%20L46%2013%20L33%2013%20L45%2021%20L33%2024%20L46%2031%20L40%2035%20C60%2036%2078%2044%2086%2054%20Z%22%2F%3E%3Cpath%20d%3D%22M92%2057%20C106%2080%2098%2096%2076%20105%20L81%2092%20L70%2095%20L79%2084%20L68%2085%20C82%2076%2088%2068%2088%2060%20Z%22%2F%3E%3Ccircle%20cx%3D%22131%22%20cy%3D%2246%22%20r%3D%221.8%22%20fill%3D%22%23ff4d5e%22%20stroke%3D%22none%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28520%201000%29%20rotate%28-6%29%20scale%281.0%201.0%29%22%3E%3Cpath%20d%3D%22M60%2056%20C75%2044%20110%2044%20126%2050%20L126%2058%20C110%2064%2080%2066%2060%2056%20Z%22%2F%3E%3Ccircle%20cx%3D%22128%22%20cy%3D%2248%22%20r%3D%229%22%2F%3E%3Cpath%20d%3D%22M135%2045%20L154%2050%20L135%2054%20Z%22%2F%3E%3Cpath%20d%3D%22M62%2056%20L26%2060%20L24%2068%20L36%2067%20L30%2076%20L62%2063%20Z%22%2F%3E%3Cpath%20d%3D%22M90%2048%20C86%2024%2066%208%2038%202%20L46%2013%20L33%2013%20L45%2021%20L33%2024%20L46%2031%20L40%2035%20C60%2036%2078%2044%2086%2054%20Z%22%2F%3E%3Cpath%20d%3D%22M92%2057%20C106%2080%2098%2096%2076%20105%20L81%2092%20L70%2095%20L79%2084%20L68%2085%20C82%2076%2088%2068%2088%2060%20Z%22%2F%3E%3Ccircle%20cx%3D%22131%22%20cy%3D%2246%22%20r%3D%221.8%22%20fill%3D%22%23ff4d5e%22%20stroke%3D%22none%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28300%201150%29%20rotate%288%29%20scale%28-1.3%201.3%29%22%3E%3Cpath%20d%3D%22M60%2056%20C75%2044%20110%2044%20126%2050%20L126%2058%20C110%2064%2080%2066%2060%2056%20Z%22%2F%3E%3Ccircle%20cx%3D%22128%22%20cy%3D%2248%22%20r%3D%229%22%2F%3E%3Cpath%20d%3D%22M135%2045%20L154%2050%20L135%2054%20Z%22%2F%3E%3Cpath%20d%3D%22M62%2056%20L26%2060%20L24%2068%20L36%2067%20L30%2076%20L62%2063%20Z%22%2F%3E%3Cpath%20d%3D%22M90%2048%20C86%2024%2066%208%2038%202%20L46%2013%20L33%2013%20L45%2021%20L33%2024%20L46%2031%20L40%2035%20C60%2036%2078%2044%2086%2054%20Z%22%2F%3E%3Cpath%20d%3D%22M92%2057%20C106%2080%2098%2096%2076%20105%20L81%2092%20L70%2095%20L79%2084%20L68%2085%20C82%2076%2088%2068%2088%2060%20Z%22%2F%3E%3Ccircle%20cx%3D%22131%22%20cy%3D%2246%22%20r%3D%221.8%22%20fill%3D%22%23ff4d5e%22%20stroke%3D%22none%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E") center top/min(900px,150vw) auto no-repeat}
-.wrap{position:relative;z-index:1}
-header h1{font-size:25px;color:#f3d9a0;text-shadow:0 0 18px #7c4dff,0 0 2px #000}
-header .lede{color:#d9ccf7;text-shadow:0 1px 6px #0a0614}
-.card{backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 0 0 1px rgba(167,139,250,.08),0 8px 28px rgba(5,2,14,.5)}
-.seg button[aria-pressed="true"],.btn{box-shadow:0 0 14px rgba(167,139,250,.45)}
+body{background:#141218}
+header h1{font-size:25px;color:#fff8e6;margin-top:12px}
+header .art{display:block;width:100%;max-width:520px;margin:0 auto}
+.t.medal-t td,.t.medal-t th{white-space:normal!important;min-width:0!important;padding:6px 4px;font-size:12px}
+.t.medal-t{min-width:0!important;width:100%}
+#medalout .t{min-width:0!important;width:100%}#medalout .t td{white-space:normal}
+#sumbar[hidden]{display:none!important}
+.medal-big{font-size:34px;font-weight:800;color:var(--gold);margin:2px 0}
 #sumbar{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:5;display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--gem);color:var(--gem-ink);border:1px solid var(--accent);border-radius:14px;padding:10px 14px;box-shadow:0 8px 24px rgba(0,0,0,.45)}
 #sumbar>div{display:flex;flex-direction:column;min-width:0;line-height:1.35}
 #sumbar span,#sumbar small{font-size:12px;opacity:.85}
@@ -178,6 +178,7 @@ header .lede{color:#d9ccf7;text-shadow:0 1px 6px #0a0614}
 <body>
 <div class="wrap">
 <header>
+<svg class="art" viewBox="-3 -3 396 276" role="img" aria-label="팬티 입은 흰둘기가 까마귀를 물리치는 그림"><rect width="390" height="270" rx="14" fill="#ffd93b"/><clipPath id="jc"><rect width="390" height="270" rx="14"/></clipPath><g clip-path="url(#jc)"><path d="M402,112 L762,94 L762,130Z" fill="#fff" opacity=".8"/><path d="M400,128 L758,177 L751,213Z" fill="#fff" opacity=".8"/><path d="M395,144 L739,259 L726,293Z" fill="#fff" opacity=".8"/><path d="M386,160 L707,336 L688,368Z" fill="#fff" opacity=".8"/><path d="M374,173 L661,406 L638,434Z" fill="#fff" opacity=".8"/><path d="M359,185 L604,468 L576,491Z" fill="#fff" opacity=".8"/><path d="M342,194 L538,518 L506,537Z" fill="#fff" opacity=".8"/><path d="M323,201 L463,556 L429,569Z" fill="#fff" opacity=".8"/><path d="M303,206 L383,581 L347,588Z" fill="#fff" opacity=".8"/><path d="M282,207 L300,592 L264,592Z" fill="#fff" opacity=".8"/><path d="M261,206 L217,588 L181,581Z" fill="#fff" opacity=".8"/><path d="M241,201 L135,569 L101,556Z" fill="#fff" opacity=".8"/><path d="M222,194 L58,537 L26,518Z" fill="#fff" opacity=".8"/><path d="M205,185 L-12,491 L-40,468Z" fill="#fff" opacity=".8"/><path d="M190,173 L-74,434 L-97,406Z" fill="#fff" opacity=".8"/><path d="M178,160 L-124,368 L-143,336Z" fill="#fff" opacity=".8"/><path d="M169,144 L-162,293 L-175,259Z" fill="#fff" opacity=".8"/><path d="M164,128 L-187,213 L-194,177Z" fill="#fff" opacity=".8"/><path d="M162,112 L-198,130 L-198,94Z" fill="#fff" opacity=".8"/><path d="M164,96 L-194,47 L-187,11Z" fill="#fff" opacity=".8"/><path d="M169,80 L-175,-35 L-162,-69Z" fill="#fff" opacity=".8"/><path d="M178,64 L-143,-112 L-124,-144Z" fill="#fff" opacity=".8"/><path d="M190,51 L-97,-182 L-74,-210Z" fill="#fff" opacity=".8"/><path d="M205,39 L-40,-244 L-12,-267Z" fill="#fff" opacity=".8"/><path d="M222,30 L26,-294 L58,-313Z" fill="#fff" opacity=".8"/><path d="M241,23 L101,-332 L135,-345Z" fill="#fff" opacity=".8"/><path d="M261,18 L181,-357 L217,-364Z" fill="#fff" opacity=".8"/><path d="M282,17 L264,-368 L300,-368Z" fill="#fff" opacity=".8"/><path d="M303,18 L347,-364 L383,-357Z" fill="#fff" opacity=".8"/><path d="M323,23 L429,-345 L463,-332Z" fill="#fff" opacity=".8"/><path d="M342,30 L506,-313 L538,-294Z" fill="#fff" opacity=".8"/><path d="M359,39 L576,-267 L604,-244Z" fill="#fff" opacity=".8"/><path d="M374,51 L638,-210 L661,-182Z" fill="#fff" opacity=".8"/><path d="M386,64 L688,-144 L707,-112Z" fill="#fff" opacity=".8"/><path d="M395,80 L726,-69 L739,-35Z" fill="#fff" opacity=".8"/><path d="M400,96 L751,11 L758,47Z" fill="#fff" opacity=".8"/></g><rect width="390" height="270" rx="14" fill="none" stroke="#1b1410" stroke-width="6"/><ellipse cx="104" cy="252" rx="70" ry="9" fill="#000" opacity=".15"/><g fill="none" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M96,214 L86,244 M86,244 l-18,5 M86,244 l-6,9 M86,244 l9,8" stroke="#e8605a" stroke-width="7"/><path d="M128,210 L178,196 M178,196 l13,-14 M178,196 l19,-2 M178,196 l15,11" stroke="#e8605a" stroke-width="7"/></g><path d="M56,168 L14,150 L26,172 L8,182 L52,196Z" fill="#eef1f6" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M106,66 C132,64 146,84 140,104 C162,128 164,168 148,196 C128,228 74,228 54,198 C38,170 50,134 76,118 C70,86 84,68 106,66Z" fill="#ffffff" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M77,108 C96,122 122,122 141,106 C143,118 148,124 152,132 C126,150 96,148 70,126Z" fill="none"/><path d="M71,124 C96,146 126,148 152,132 C155,138 156,142 157,146 C128,164 92,160 64,134Z" fill="none"/><path d="M50,178 C82,190 126,190 155,174 C152,188 146,200 138,208 C124,206 116,212 108,224 L94,224 C86,210 74,204 59,205 C54,196 51,188 50,178Z" fill="#e8363b" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M50,178 C82,190 126,190 155,174 L153,184 C124,199 82,199 52,188Z" fill="#b51f2b" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path transform="translate(68,197)" d="M0,4 C-7,-1 -4,-7 0,-3 C4,-7 7,-1 0,4Z" fill="#fff"/><path transform="translate(88,204)" d="M0,4 C-7,-1 -4,-7 0,-3 C4,-7 7,-1 0,4Z" fill="#fff"/><path transform="translate(116,203)" d="M0,4 C-7,-1 -4,-7 0,-3 C4,-7 7,-1 0,4Z" fill="#fff"/><path transform="translate(136,193)" d="M0,4 C-7,-1 -4,-7 0,-3 C4,-7 7,-1 0,4Z" fill="#fff"/><path transform="translate(101,214)" d="M0,4 C-7,-1 -4,-7 0,-3 C4,-7 7,-1 0,4Z" fill="#fff"/><path d="M96,66 q-6,-18 8,-20 q-3,9 4,12 q5,-12 17,-6 q-11,3 -11,15" fill="#ffffff" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="100" cy="90" r="7" fill="#fff" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="102" cy="91" r="3" fill="#1b1410"/><circle cx="126" cy="90" r="8" fill="#fff" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="128" cy="91" r="3.500" fill="#1b1410"/><path d="M86,76 L110,86 M118,85 L140,73" fill="none" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-width="7"/><path d="M112,98 L152,104 L116,116Z" fill="#f2a23c" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="116" cy="99" rx="8" ry="5" fill="#fff" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="106" cy="44" rx="26" ry="7" fill="none" stroke="#1b1410" stroke-width="9"/><ellipse cx="106" cy="44" rx="26" ry="7" fill="none" stroke="#fff27a" stroke-width="4"/><path d="M122,138 C150,120 186,112 214,108 C216,92 248,88 254,106 C264,122 250,142 228,138 C204,152 164,172 132,166Z" fill="#ffffff" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M232,104 q10,3 12,11 M226,116 q10,2 13,9 M160,140 l30,-10 M152,154 l24,-8" fill="none" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"/><polygon points="302,112 284,117 296,132 278,126 279,144 268,129 257,144 258,126 240,132 252,117 234,112 252,107 240,92 258,98 257,80 268,95 279,80 278,98 296,92 284,107" fill="#ff6a2b" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><g transform="translate(318,128) rotate(28)"><path d="M14,-6 L52,-34 L44,-14 L58,-8 L22,10Z" fill="#241b30" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M22,14 L52,22 L42,28 L50,40 L14,28Z" fill="#241b30" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="6" cy="10" rx="30" ry="24" fill="#241b30" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="-16" cy="-12" r="22" fill="#241b30" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M-32,-22 L-60,-24 L-36,-8Z M-34,-6 L-56,6 L-28,2Z" fill="#f2a23c" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M-26,-22 l10,10 m0,-10 l-10,10 M-9,-22 l9,9 m0,-9 l-9,9" stroke="#fff" stroke-width="3.500" stroke-linecap="round"/><path d="M-12,32 l-4,18 M10,33 l8,17" fill="none" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="-6" cy="-36" rx="10" ry="8" fill="#ff8d8d" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></g><path d="M352,176 q9,12 0,16 q-9,-4 0,-16z M296,170 q8,11 0,15 q-8,-4 0,-15z" fill="#69c9ff" stroke="#1b1410" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.500"/><text transform="translate(236,66) rotate(-10)" font-size="42" fill="#fff" stroke-width="9" font-family="'Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-weight="900" paint-order="stroke" stroke="#1b1410" stroke-linejoin="round" text-anchor="middle">퍽!!</text><text transform="translate(336,62) rotate(12)" font-size="24" fill="#fff" stroke-width="6" font-family="'Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-weight="900" paint-order="stroke" stroke="#1b1410" stroke-linejoin="round" text-anchor="middle">까악-!</text><text x="262" y="246" font-size="28" fill="#fff" stroke-width="8" font-family="'Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-weight="900" paint-order="stroke" stroke="#1b1410" stroke-linejoin="round" text-anchor="middle">구구(꺼져)</text></svg>
 <h1>아이온2 마석·영석 비용 계산기</h1>
 <p class="lede">원하는 옵션을 고르면, 마석이 평균 몇 개 필요하고 키나로 얼마나 드는지 확률로 계산해 드려요.</p>
 </header>
@@ -211,6 +212,8 @@ header .lede{color:#d9ccf7;text-shadow:0 1px 6px #0a0614}
 <li><b>예산으로 확인하기</b>: 가진 키나로 성공할 확률</li>
 <li><b>운 확인하기</b>: 실제로 쓴 개수를 넣으면 내 운을 알려줘요.</li>
 </ul>
+<h3>7. 훈장 변환</h3>
+<p><b>훈장 변환</b> 탭에 가진 은·금·백금 훈장 개수를 넣으면 백금이 평균 몇 개 되는지 알려줘요.</p>
 <p class="muted small">마석 1개로 모든 줄이 한 번에 바뀌고, 줄마다 따로 뽑힌다고 계산해요. 결과는 확률상의 값이라 실제와 다를 수 있어요.</p>
 </details>
 <section class="card" id="basics" aria-label="마석 고르기"></section>
@@ -385,6 +388,7 @@ const DEFAULT={
     alpha:{m:1,items:[{stat:'공격력',tier:2},{stat:'무기 피해 증폭',tier:2},{stat:'치명타 피해 증폭',tier:2}]},more:true,used:''},
   sum:{stats:['추가 회피','PVP 회피'],target:70,used:''},
   priceSet:{},
+  medal:{plat:'',gold:'',silver:'',frag:'',craft:true,great:'cond'},
   budget:'',dataGid:'일반_상급',ui:{open:{}}
 };
 let S=load();
@@ -399,8 +403,9 @@ function load(){
   if(d.slots!==4&&d.slots!==5) d.slots=5;
   if(!d.lines||!d.lines.req||!d.lines.alpha||!Array.isArray(d.lines.req.items)||!Array.isArray(d.lines.alpha.items)) d.lines=clone(DEFAULT.lines);
   if(!d.sum||!Array.isArray(d.sum.stats)){const od=d.sum&&d.sum.rows&&d.sum.rows[0];d.sum=od?{stats:[od.a,od.b].filter(x=>x&&x!=='(없음)'),target:+od.target||70,used:''}:clone(DEFAULT.sum);}
+  d.medal=Object.assign(clone(DEFAULT.medal),d.medal||{});
   if(!GROUPS[d.dataGid]) d.dataGid='일반_상급';
-  if(!['lines','sum','set','data'].includes(d.tab)) d.tab='lines';
+  if(!['lines','sum','medal','set','data'].includes(d.tab)) d.tab='lines';
   return d;
 }
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
@@ -432,7 +437,7 @@ function renderBasics(){
        <button type="button" data-act="slotsel" data-val="5" aria-pressed="${S.slots===5}">영웅 (5줄)</button></div></div>
    <p class="muted small">${esc(curName())}은 ${tiersText(g)} 확률로 단계가 정해지고, 스탯은 ${g.rows.length}종이에요. 입력한 값은 이 브라우저에 저장돼요. 가격과 가중치는 ‘가격 설정’ 탭에서 정해요.</p>`;
 }
-const TABS=[['lines','원하는 줄'],['sum','목표값'],['set','가격 설정'],['data','확률표·검증']];
+const TABS=[['lines','원하는 줄'],['sum','목표값'],['medal','훈장 변환'],['set','가격 설정'],['data','확률표·검증']];
 function renderTabs(){
   const need=!S.priceSet[curName()];
   $('#tabs').innerHTML=TABS.map(([k,l])=>`<button type="button" role="tab" data-act="tab" data-tab="${k}" aria-selected="${S.tab===k}">${l}${k==='set'&&need?'<i class="dot" title="가격을 넣어 주세요"></i>':''}</button>`).join('');
@@ -708,16 +713,85 @@ function dataPanel(){
     <table class="t"><tbody>${(META.log||[]).map(l=>`<tr><td style="white-space:nowrap;width:1%">${esc(l[0])}</td><td class="lab-c">${esc(l[1])}</td></tr>`).join('')||'<tr><td class="muted">내역이 없어요.</td></tr>'}</tbody></table></div>`;
 }
 
+/* ---------- 탭: 훈장 변환 (공식 물질변환 확률) ---------- */
+const MEDAL={silver:{p:.10,frag:20,kina:30000,week:20},gold:{p:.20,g:.03,kina:150000,back:50},plat:{p:.20,g:.03,kina:200000}};
+function medalOdds(r){const g=S.medal.great==='abs'?r.g:r.p*r.g;return {great:g,normal:r.p-g};}
+const medalN=k=>Math.min(100000,Math.max(0,Math.floor(+S.medal[k]||0)));
+function medalPanel(){
+  const m=S.medal;
+  const inp=(k,l)=>`<label class="field"><span class="lab">${l}</span><input type="number" min="0" max="100000" inputmode="numeric" data-bind="medal" data-k="${k}" placeholder="0" value="${esc(m[k])}"></label>`;
+  return `<div class="card strong"><h2>가진 훈장 넣기</h2>
+    <p class="muted">가진 재료를 끝까지 변환하면 백금 공훈 훈장이 평균 몇 개 되는지 알려줘요. 키나는 충분하다고 보고 계산해요.</p>
+    <div class="grid2">${inp('silver','은 공훈 훈장')}${inp('gold','금 공훈 훈장')}${inp('plat','이미 가진 백금 공훈 훈장')}</div>
+    <label class="field" style="margin-top:10px"><span class="lab">대성공 3% 계산 방식</span><select data-bind="medal" data-k="great"><option value="cond"${m.great==='cond'?' selected':''}>성공한 것 중 3% (기본, 낮게 잡기)</option><option value="abs"${m.great==='abs'?' selected':''}>시도할 때마다 3% (성공 20%에 포함)</option></select></label></div>
+  <div class="card" id="medalout" aria-live="polite"></div>
+  <div class="card"><h2>변환 확률</h2><div class="scroll"><table class="t medal-t"><thead><tr><th class="lab-c">만드는 것</th><th>재료</th><th>성공</th><th>실패하면</th></tr></thead><tbody>
+    <tr><td class="lab-c">금</td><td>은 1 + 15만 키나</td><td>20% (대성공 3%면 백금 1)</td><td>재료 사라짐</td></tr>
+    <tr><td class="lab-c">백금</td><td>금 1 + 20만 키나</td><td>20% (대성공 3%면 백금 2)</td><td>은 1</td></tr></tbody></table></div>
+    <p class="muted small">출처: <a href="https://probability.plaync.com/aion2/view?probCategoryId=69701a3411879618ab64a86c" target="_blank" rel="noopener">공식 물질변환 확률</a> (천족·마족 같음, 2026-12-22 확인). 실패할 때 돌아오는 파편은 계산에서 빼요. ‘대성공 3%’가 무엇에 대한 3%인지는 표에 설명이 없어 고를 수 있게 했어요.</p></div>`;
+}
+function medalSim(inp){
+  let seed=20261222; const rnd=()=>{seed=(seed+0x6D2B79F5)|0;let t=Math.imul(seed^(seed>>>15),1|seed);t=(t+Math.imul(t^(t>>>7),61|t))^t;return ((t^(t>>>14))>>>0)/4294967296;};
+  const G=medalOdds(MEDAL.gold),P=medalOdds(MEDAL.plat);
+  const size=1+inp.silver*4+inp.gold*5+inp.frag/50;
+  const runs=Math.max(40,Math.min(5000,Math.floor(1.5e6/size)));
+  const res=[];let goldTry=0,platTry=0,kinaSum=0,craftSum=0,fragSum=0,silverSum=0;
+  for(let r=0;r<runs;r++){
+    let s=inp.silver,g=inp.gold,f=inp.frag,w=inp.plat,cost=0,craft=0;
+    for(;;){
+      if(g>0){g--;platTry++;cost+=MEDAL.plat.kina;const x=rnd();if(x<P.great)w+=2;else if(x<MEDAL.plat.p)w+=1;else s+=1;}
+      else if(s>0){s--;goldTry++;cost+=MEDAL.gold.kina;const x=rnd();if(x<G.great)w+=1;else if(x<MEDAL.gold.p)g+=1;else f+=MEDAL.gold.back;}
+      else if(inp.craft&&f>=MEDAL.silver.frag){f-=MEDAL.silver.frag;cost+=MEDAL.silver.kina;craft++;if(rnd()<MEDAL.silver.p)s+=1;}
+      else break;
+    }
+    res.push(w);kinaSum+=cost;craftSum+=craft;fragSum+=f;silverSum+=s;
+  }
+  res.sort((a,b)=>a-b);
+  const q=x=>res[Math.min(runs-1,Math.floor(runs*x))];
+  return {mean:res.reduce((a,b)=>a+b,0)/runs,low:q(.1),mid:q(.5),high:q(.9),kina:kinaSum/runs,goldTry:goldTry/runs,platTry:platTry/runs,craft:craftSum/runs,frag:fragSum/runs};
+}
+function medalPer(){
+  const G=medalOdds(MEDAL.gold),P=medalOdds(MEDAL.plat);
+  const a=P.normal+2*P.great, k=0;
+  const Vs=(G.great+G.normal*a)/(1-G.normal*(1-MEDAL.plat.p)-(1-MEDAL.gold.p)*k);
+  return {silver:1/Vs,gold:1/(a+(1-MEDAL.plat.p)*Vs)};
+}
+function resultMedal(){
+  const el=$('#medalout'); if(!el) return;
+  const inp={plat:medalN('plat'),gold:medalN('gold'),silver:medalN('silver'),frag:0,craft:false};
+  const per=medalPer();
+  const ref=`<p class="muted small">참고: 많이 모았을 때 백금 1개에 평균 <b>은 ${per.silver.toFixed(1)}개</b> 또는 <b>금 ${per.gold.toFixed(1)}개</b>가 들어요.</p>`;
+  if(!(inp.gold||inp.silver)){el.innerHTML='<h2>결과</h2><p class="muted">변환할 훈장 개수를 넣어 주세요.</p>'+ref;return;}
+  const r=medalSim(inp);
+  const made=r.mean-inp.plat;
+  el.innerHTML=`<h2>백금 공훈 훈장</h2>
+    <p class="medal-big">평균 ${r.mean<100?r.mean.toFixed(1):fmtInt(r.mean)}개</p>
+    <p class="muted">${inp.plat?`이미 가진 ${fmtInt(inp.plat)}개를 더한 값이에요.`:'가진 재료를 더 변환할 수 없을 때까지 돌린 값이에요.'}</p>
+    <p class="muted" style="margin:12px 0 0">변환에 드는 평균 비용</p>
+    <p class="medal-big">${kina(r.kina)}</p>
+    <table class="t"><tbody>
+     <tr><td class="lab-c">금 만들기 (은 → 금)<br><span class="muted small">평균 ${fmtInt(r.goldTry)}회 × 15만</span></td><td>${kina(r.goldTry*MEDAL.gold.kina)}</td></tr>
+     <tr><td class="lab-c">백금 만들기 (금 → 백금)<br><span class="muted small">평균 ${fmtInt(r.platTry)}회 × 20만</span></td><td>${kina(r.platTry*MEDAL.plat.kina)}</td></tr>
+     ${made>0.05?`<tr><td class="lab-c">새로 만든 백금 1개당</td><td>${kina(r.kina/made)}</td></tr>`:''}</tbody></table>
+    <table class="t" style="margin-top:14px"><tbody>
+     <tr><td class="lab-c">운 나쁨 (하위 10%)</td><td>${fmtInt(r.low)}개 이하</td></tr>
+     <tr><td class="lab-c">보통 (중간값)</td><td>${fmtInt(r.mid)}개</td></tr>
+     <tr><td class="lab-c">운 좋음 (상위 10%)</td><td>${fmtInt(r.high)}개 이상</td></tr>
+</tbody></table>${ref}`;
+}
+
 /* ---------- 렌더링과 갱신 ---------- */
 function renderPanel(){
-  const p=$('#panel');
-  p.innerHTML=S.tab==='lines'?linesPanel():S.tab==='sum'?sumPanel():S.tab==='set'?setPanel():dataPanel();
+  const p=$('#panel'), isMedal=S.tab==='medal';
+  $('#basics').hidden=isMedal; $('#tabhint').hidden=isMedal;
+  p.innerHTML=S.tab==='lines'?linesPanel():S.tab==='sum'?sumPanel():S.tab==='medal'?medalPanel():S.tab==='set'?setPanel():dataPanel();
   updateResults();
 }
 function updateResults(){
   lastCi=null;
   if(S.tab==='lines'&&$('#results')) resultLines();
   else if(S.tab==='sum') resultSum();
+  else if(S.tab==='medal') resultMedal();
   renderBudget(); renderBar();
 }
 /* ---------- 예산으로 확인하기 ---------- */
@@ -788,6 +862,8 @@ function onBind(e){
     const sel=el.closest('.pk').querySelector('select'); sel.hidden=!el.checked; const it=grp.items.find(x=>x.stat===s); if(it) sel.value=String(it.tier);
     const cn=$('#cnt-'+el.dataset.grp); if(cn) cn.textContent=grp.items.length; save(); updateResults(); return;}
   if(k==='pk-tier'){const it=S.lines[el.dataset.grp].items.find(x=>x.stat===el.dataset.stat); if(it){it.tier=+el.value;save();updateResults();} return;}
+  if(k==='medal'){S.medal[el.dataset.k]=el.value;save();resultMedal();return;}
+  if(k==='medal-craft'){S.medal.craft=el.checked;save();resultMedal();return;}
   if(k==='budget'){S.budget=el.value;save();renderBudget();return;}
   if(k==='sum-target'){S.sum.target=el.value===''?0:+el.value;save();updateResults();return;}
   if(k==='sum-used'){S.sum.used=el.value;save();updateResults();return;}
