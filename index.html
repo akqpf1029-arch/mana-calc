@@ -169,6 +169,10 @@ header .lede{color:#d9ccf7;text-shadow:0 1px 6px #0a0614}
 #sumbar .btn{flex:0 0 auto}
 @media (min-width:721px){#sumbar{display:none}}
 @media (max-width:720px){.wrap{padding-bottom:130px}}
+#guide summary{cursor:pointer;font-weight:700;font-size:16px}
+#guide h3{margin:16px 0 4px;font-size:15px}
+#guide p,#guide ul{margin:4px 0;line-height:1.6}
+#guide ul{padding-left:20px}
 </style>
 </head>
 <body>
@@ -177,6 +181,38 @@ header .lede{color:#d9ccf7;text-shadow:0 1px 6px #0a0614}
 <h1>아이온2 마석·영석 비용 계산기</h1>
 <p class="lede">원하는 옵션을 고르면, 마석이 평균 몇 개 필요하고 키나로 얼마나 드는지 확률로 계산해 드려요.</p>
 </header>
+<details class="card" id="guide">
+<summary>📖 사용설명서 (처음이면 눌러보세요)</summary>
+<h3>1. 마석 고르기</h3>
+<p>등급·계열·종류와 장비 등급(유일 4줄, 영웅 5줄)을 골라요.</p>
+<h3>2. 계산 방식 고르기</h3>
+<ul>
+<li><b>원하는 줄</b>: 특정 옵션이 뜨면 성공일 때. 예) 전피증 1줄 + 공격력 1줄</li>
+<li><b>목표값</b>: 수치를 더해 목표를 넘기면 성공일 때. 예) 회피 합계 70 이상</li>
+</ul>
+<h3>3. 원하는 줄 쓰는 법</h3>
+<ul>
+<li><b>필수 옵션</b>에서 꼭 필요한 스탯을 체크해요. 여러 개를 체크하면 그중 아무거나 인정해요.</li>
+<li><b>알파 옵션</b>은 함께 나오면 좋은 스탯이에요. 필요 없으면 모두 체크를 풀어요.</li>
+<li>스탯 옆에서 <b>최상급만 / 상급 이상 / 모든 단계</b>를 고를 수 있어요.</li>
+</ul>
+<h3>4. 목표값 쓰는 법</h3>
+<ul>
+<li>더할 스탯을 체크하고 목표값을 넣어요.</li>
+<li><b>내 스탯</b> 점수를 꼭 넣어 주세요. 비워 두면 증가율 없이 계산해서 확률이 훨씬 낮게 나와요.</li>
+<li>PVP 옵션에는 증가율이 붙지 않아요.</li>
+</ul>
+<h3>5. 가격 넣기</h3>
+<p><b>가격 설정</b> 탭에 마석 1개 가격을 넣어요. 넣기 전에는 임시 가격으로 계산해요.</p>
+<h3>6. 결과 보기</h3>
+<ul>
+<li><b>평균</b>: 여러 번 반복했을 때의 평균 개수와 비용</li>
+<li><b>운 좋음 / 보통 / 나쁨</b>: 정해진 비율의 사람이 성공하는 개수</li>
+<li><b>예산으로 확인하기</b>: 가진 키나로 성공할 확률</li>
+<li><b>운 확인하기</b>: 실제로 쓴 개수를 넣으면 내 운을 알려줘요.</li>
+</ul>
+<p class="muted small">마석 1개로 모든 줄이 한 번에 바뀌고, 줄마다 따로 뽑힌다고 계산해요. 결과는 확률상의 값이라 실제와 다를 수 있어요.</p>
+</details>
 <section class="card" id="basics" aria-label="마석 고르기"></section>
 <div class="tabs" id="tabs" role="tablist" aria-label="계산 방식"></div>
 <p class="muted small" id="tabhint">원하는 줄이 나오면 성공인 옵션은 ‘원하는 줄’, 회피·막기처럼 수치를 더해 목표를 채우는 옵션은 ‘목표값’을 고르세요.</p>
